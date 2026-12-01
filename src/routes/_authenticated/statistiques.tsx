@@ -45,17 +45,10 @@ function StatistiquesPage() {
       <Button onClick={() => refetch()}>Réessayer</Button>
     </div>
   ) : <p className="text-muted-foreground">Chargement…</p>;
-  if (!PLANS[quota.plan].limites.statistiques_avancees) return (
-    <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Statistiques</h1>
-      <p className="text-muted-foreground">Les statistiques avancées sont réservées à la formule {PLANS.business.nom}.</p>
-      <Button asChild><Link to="/choisir-formule">Changer de plan</Link></Button>
-    </div>
-  );
-  return <AdvancedStatistics />;
+  return <AdvancedStatistics advanced={PLANS[quota.plan].limites.statistiques_avancees} />;
 }
 
-function AdvancedStatistics() {
+function AdvancedStatistics({ advanced }: { advanced: boolean }) {
   const { user } = useAuth();
   const { data: entreprise } = useEntreprise(user?.id);
   const [periode, setPeriode] = useState<"6m" | "12m" | "ytd">("12m");
@@ -166,7 +159,7 @@ function AdvancedStatistics() {
           <h1 className="text-2xl font-bold">Statistiques</h1>
           <p className="text-sm text-muted-foreground">Analysez vos performances commerciales</p>
         </div>
-        <div className="flex items-center gap-2">
+        {advanced && <div className="flex items-center gap-2">
           <Select value={periode} onValueChange={(v) => setPeriode(v as any)}>
             <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -175,7 +168,7 @@ function AdvancedStatistics() {
               <SelectItem value="ytd">Année en cours</SelectItem>
             </SelectContent>
           </Select>
-        </div>
+        </div>}
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -191,6 +184,7 @@ function AdvancedStatistics() {
         <StatCard icon={FileText} label="Taux de conversion" value={`${tauxConversion}%`} sub={`${devisAcceptes}/${devisTotal} devis acceptés`} />
       </div>
 
+      {advanced ? <>
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="rounded-2xl border bg-card p-5 shadow-[var(--shadow-card)] lg:col-span-2">
           <h2 className="text-sm font-semibold">Évolution du chiffre d'affaires</h2>
@@ -295,6 +289,10 @@ function AdvancedStatistics() {
         </div>
       </div>
 
+      </> : <div className="border-t pt-5">
+        <h2 className="font-semibold">Statistiques avancées — formule Business</h2>
+        <Button variant="outline" className="mt-3" asChild><Link to="/choisir-formule">Changer de plan</Link></Button>
+      </div>}
       <div className="grid gap-4 md:grid-cols-3">
         <MiniStat icon={Users} label="Clients" value={`${data?.clientsCount ?? 0}`} />
         <MiniStat icon={FileText} label="Produits / Services" value={`${data?.produitsCount ?? 0}`} />

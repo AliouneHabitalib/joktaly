@@ -1,5 +1,5 @@
 import { LEGAL_LINKS } from "@/components/legal-page";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -12,13 +12,20 @@ import {
 import { InteractiveDemo } from "@/components/interactive-demo";
 import { MobileMockup } from "@/components/mobile-mockup";
 import { AiChatWidget } from "@/components/ai-chat-widget";
-import heroImage from "@/assets/hero-entrepreneur.jpg";
-import coiffeuseImage from "@/assets/hero-coiffeuse.jpg";
-import menuisierImage from "@/assets/hero-menuisier.jpg";
+import heroAsset from "@/assets/hero-entrepreneur.webp.asset.json";
+const heroImage = heroAsset.url;
+import coiffeuseAsset from "@/assets/hero-coiffeuse.webp.asset.json";
+const coiffeuseImage = coiffeuseAsset.url;
+import menuisierAsset from "@/assets/hero-menuisier.webp.asset.json";
+const menuisierImage = menuisierAsset.url;
 import { DEMO_DEVIS, fmtFcfa } from "@/lib/demo-data";
-import { PRICING, monthlyPrice } from "@/lib/pricing";
+import { PRICING, monthlyPrice, chargedAmount } from "@/lib/pricing";
 import { PUBLIC_PLANS } from "@/lib/plans";
-import { useInView } from "@/hooks/use-in-view";
+import { LANDING_NAV, LANDING_FAQ, LANDING_SCHEMA, downloadPublicBlankQuote } from "@/lib/landing-content";
+import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { toast } from "sonner";
+import "@/landing.css";
 import {
   FileText,
   Users,
@@ -36,7 +43,7 @@ import {
   Lock,
   HeadphonesIcon,
   Server,
-  X,
+  Menu,
   PlayCircle,
 } from "lucide-react";
 
@@ -70,24 +77,7 @@ export const Route = createFileRoute("/")({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: "JOKTALY",
-          applicationCategory: "BusinessApplication",
-          operatingSystem: "Web",
-          url: "https://www.joktaly.com/",
-          inLanguage: "fr",
-          description:
-            "Créez vos devis et factures en 2 minutes, envoyez-les par WhatsApp et suivez vos paiements. Pensé pour les entrepreneurs et PME d'Afrique francophone.",
-          offers: {
-            "@type": "AggregateOffer",
-            priceCurrency: "XOF",
-            lowPrice: String(PRICING.gratuit.base),
-            highPrice: String(PRICING.business.base),
-            offerCount: String(PUBLIC_PLANS.length),
-          },
-        }),
+        children: JSON.stringify(LANDING_SCHEMA),
       },
     ],
   }),
@@ -95,6 +85,22 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  const heroRef = useRef<HTMLElement>(null);
+  const [pastHero, setPastHero] = useState(false);
+  const [blankBusy, setBlankBusy] = useState(false);
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+    const observer = new IntersectionObserver(([entry]) => setPastHero(Boolean(entry && !entry.isIntersecting && entry.boundingClientRect.bottom < 0)));
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
+  async function downloadBlank() {
+    setBlankBusy(true);
+    try { await downloadPublicBlankQuote(); }
+    catch { toast.error("Le téléchargement a échoué. Veuillez réessayer."); }
+    finally { setBlankBusy(false); }
+  }
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const [showExitPopup, setShowExitPopup] = useState(false);
   const [exitShown, setExitShown] = useState(false);
@@ -112,38 +118,49 @@ function Index() {
   }, [exitShown]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="public-landing min-h-screen bg-background">
       {/* Sticky Nav avec CTA */}
       <header className="border-b bg-card/90 backdrop-blur sticky top-0 z-50 shadow-sm">
         <div className="container mx-auto flex items-center justify-between gap-2 px-4 py-3 sm:py-4">
           <div className="flex items-center gap-2">
-            <img src="/joktaly-insigne.png" alt="Logo JOKTALY — application de devis et factures" className="h-9 w-9 object-contain" />
+            <img src="/joktaly-insigne.png" width={64} height={64} alt="Logo JOKTALY — application de devis et factures" className="h-9 w-9 object-contain" />
             <span className="text-lg font-bold sm:text-xl">JOKTALY</span>
           </div>
+          <nav aria-label="Navigation principale" className="hidden items-center gap-1 lg:flex">
+            {LANDING_NAV.map(({ id, label }) => <Button key={id} variant="ghost" asChild><a href={`#${id}`}>{label}</a></Button>)}
+          </nav>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" className="hidden sm:inline-flex" asChild>
+            <Button variant="ghost" size="sm" className="hidden min-h-11 lg:inline-flex" asChild>
               <Link to="/login">Connexion</Link>
             </Button>
             <Button
               size="sm"
-              className="bg-accent text-accent-foreground hover:bg-accent/90 shadow-md"
+              className="hidden min-h-11 bg-accent text-accent-foreground hover:bg-accent/90 shadow-md lg:inline-flex"
               asChild
             >
               <Link to="/register" search={{ plan: undefined, cycle: undefined }}>Essayer gratuitement</Link>
             </Button>
+            <Sheet>
+              <SheetTrigger asChild><Button variant="ghost" size="icon" className="min-h-11 min-w-11 lg:hidden" aria-label="Ouvrir le menu"><Menu /></Button></SheetTrigger>
+              <SheetContent className="public-landing [&>button]:min-h-11 [&>button]:min-w-11 [&>button>span]:hidden">
+                <SheetTitle>Menu JOKTALY</SheetTitle><SheetDescription className="sr-only">Navigation de la page d’accueil</SheetDescription>
+                <nav aria-label="Navigation mobile" className="mt-8 flex flex-col gap-2">
+                  {LANDING_NAV.map(({ id, label }) => <SheetClose key={id} asChild><Button variant="ghost" className="min-h-11 justify-start" asChild><a href={`#${id}`}>{label}</a></Button></SheetClose>)}
+                  <Button variant="outline" className="min-h-11" asChild><Link to="/login">Connexion</Link></Button>
+                  <Button className="min-h-11" asChild><Link to="/register" search={{ plan: undefined, cycle: undefined }}>Essayer gratuitement</Link></Button>
+                </nav>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </header>
 
+      <main>
       {/* Hero */}
-      <section className="relative overflow-hidden" style={{ background: "var(--gradient-hero)" }}>
-        <div
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl"
-          aria-hidden="true"
-        />
-        <div className="container relative mx-auto grid gap-8 px-4 py-10 text-white sm:py-20 md:grid-cols-2 md:items-center md:gap-12 md:py-24">
+      <section ref={heroRef} className="landing-hero relative overflow-hidden">
+        <div className="container relative mx-auto grid gap-8 px-4 py-10 text-secondary-foreground sm:py-20 md:grid-cols-2 md:items-center md:gap-12 md:py-24">
           <div className="text-center md:text-left animate-fade-in">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium backdrop-blur sm:text-sm">
+            <div className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/30 bg-secondary-foreground/10 px-3 py-1.5 text-xs font-medium backdrop-blur sm:text-sm">
               <Check className="h-3.5 w-3.5 text-accent" />
               <span>Fait à Dakar, pour les entrepreneurs d'Afrique francophone</span>
             </div>
@@ -152,15 +169,8 @@ function Index() {
               <br />
               <span className="text-accent">Nous faisons la paperasse.</span>
             </h1>
-            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/85 sm:mt-5 sm:text-lg md:mx-0">
-              <span className="sm:hidden">
-                Devis, factures et relances depuis votre téléphone — en français et en FCFA.
-              </span>
-              <span className="hidden sm:inline">
-                Par exemple, une couturière à Dakar prépare son devis avant que le client
-                ne quitte sa boutique. Devis, factures, relances : tout se fait depuis
-                votre téléphone, en français et en FCFA.
-              </span>
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-secondary-foreground sm:mt-5 sm:text-lg md:mx-0">
+              Devis, factures et relances depuis votre téléphone — en français et en FCFA.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start">
               <Button
@@ -175,7 +185,7 @@ function Index() {
               <Button
                 size="lg"
                 variant="outline"
-                className="w-full bg-white/10 text-white border-white/30 hover:bg-white/20 sm:w-auto"
+                className="w-full bg-secondary-foreground/10 text-secondary-foreground border-secondary-foreground/40 hover:bg-secondary-foreground/20 hover:text-secondary-foreground sm:w-auto"
                 asChild
               >
                 <a href="#demo">
@@ -183,9 +193,13 @@ function Index() {
                 </a>
               </Button>
             </div>
+            <p className="mt-4 text-sm text-secondary-foreground">Gratuit · Sans carte bancaire · Prêt en 2 minutes</p>
+            <Button variant="link" className="mt-2 min-h-11 h-auto whitespace-normal px-0 text-secondary-foreground" onClick={downloadBlank} disabled={blankBusy}>
+              <FileText className="mr-2 size-4" /> {blankBusy ? "Préparation du devis…" : "Télécharger un devis vierge"}
+            </Button>
             {/* Payment methods */}
             <div className="mt-8 hidden flex-wrap items-center justify-center gap-3 sm:flex md:justify-start">
-              <span className="text-xs uppercase tracking-wide text-white/60">
+              <span className="text-xs uppercase tracking-wide text-secondary-foreground">
                 Abonnement
               </span>
               {["Wave · validation manuelle"].map((p) => (
@@ -205,14 +219,14 @@ function Index() {
       <UserStoriesSection />
 
       {/* Features */}
-      <section className="container mx-auto grid gap-6 px-4 py-20 md:grid-cols-4">
+      <section id="fonctionnalites" aria-label="Fonctionnalités" className="container mx-auto grid gap-6 px-4 py-20 md:grid-cols-4">
         {[
           { icon: FileText, title: "Devis pro", desc: "Numérotés auto, PDF en 1 clic" },
           { icon: CreditCard, title: "Factures", desc: "Enregistrement des paiements reçus" },
           { icon: Users, title: "Clients", desc: "Historique complet, WhatsApp intégré" },
           { icon: BarChart3, title: "Statistiques", desc: "CA, impayés, conversion devis" },
         ].map(({ icon: Icon, title, desc }) => (
-          <div key={title} className="rounded-2xl border bg-card p-6 shadow-[var(--shadow-card)]">
+          <div key={title} className="rounded-lg border bg-card p-6 shadow-[var(--shadow-card)]">
             <Icon className="mb-3 h-8 w-8 text-primary" />
             <h3 className="font-semibold">{title}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
@@ -308,7 +322,7 @@ function Index() {
             ].map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="rounded-2xl border bg-card p-6 shadow-[var(--shadow-card)] transition-shadow hover:shadow-lg"
+                className="rounded-lg border bg-card p-6 shadow-[var(--shadow-card)] transition-shadow hover:shadow-lg"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
                   <Icon className="h-5 w-5 text-primary" />
@@ -354,7 +368,7 @@ function Index() {
       </section>
 
       {/* Tarifs */}
-      <section className="py-12 sm:py-20">
+      <section id="tarifs" className="py-12 sm:py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="text-3xl font-bold md:text-4xl">Tarifs</h2>
@@ -364,18 +378,18 @@ function Index() {
             </p>
             {/* Toggle Monthly/Yearly */}
             <div className="mt-6 inline-flex items-center gap-1 rounded-full border bg-card p-1 shadow-sm">
-              <button
+              <Button variant="ghost" aria-pressed={billing === "monthly"}
                 onClick={() => setBilling("monthly")}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${billing === "monthly" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+                className={`min-h-11 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${billing === "monthly" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
               >
                 Mensuel
-              </button>
-              <button
+              </Button>
+              <Button variant="ghost" aria-pressed={billing === "yearly"}
                 onClick={() => setBilling("yearly")}
-                className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${billing === "yearly" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
+                className={`min-h-11 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${billing === "yearly" ? "bg-primary text-primary-foreground" : "text-muted-foreground"}`}
               >
-                Annuel <span className="ml-1 text-xs text-accent">-20%</span>
-              </button>
+                Annuel <span className="ml-1 text-xs">-20 %</span>
+              </Button>
             </div>
           </div>
           <div className="mx-auto mt-8 grid max-w-6xl gap-5 sm:mt-12 md:grid-cols-2 lg:grid-cols-4">
@@ -387,7 +401,7 @@ function Index() {
               return (
               <div
                 key={plan.nom}
-                className={`relative flex flex-col rounded-2xl border bg-card p-6 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-lg ${highlight ? "border-2 border-primary" : ""}`}
+                className={`relative flex flex-col rounded-lg border bg-card p-6 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-lg ${highlight ? "border-2 border-primary" : ""}`}
               >
                 {highlight && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground shadow-md">
@@ -396,22 +410,18 @@ function Index() {
                 )}
                 <h3 className="text-lg font-semibold">{plan.nom}</h3>
                 <div className="mt-3 flex h-10 items-end gap-1.5 sm:h-11">
-                  <span className="text-[1.5rem] font-bold leading-none tracking-tight tabular-nums whitespace-nowrap sm:text-[1.65rem]">
+                  <span className="text-[1.5rem] font-bold leading-none tabular-nums whitespace-nowrap sm:text-[1.65rem]">
                     {display.toLocaleString("fr-FR")}
                   </span>
                   <span className="mb-0.5 whitespace-nowrap text-sm text-muted-foreground">
                     FCFA / mois
                   </span>
                 </div>
-                {!isFree && billing === "yearly" && (
-                  <p className="mt-1 text-xs font-medium text-accent">
-                    Économisez 20% — facturé annuellement
-                  </p>
-                )}
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  Pour toute demande d’arrêt : support@joktaly.com
-                </p>
-                <p className="mt-2 text-sm text-muted-foreground">{plan.ideal}</p>
+                <div className="mt-2 min-h-14 text-sm text-muted-foreground">
+                  {!isFree && billing === "yearly" && <><p><s>{plan.base.toLocaleString("fr-FR")} FCFA / mois</s></p><p className="font-medium text-foreground">{chargedAmount(id, billing).toLocaleString("fr-FR")} FCFA / an</p></>}
+                  {isFree && <p>0 FCFA / an</p>}
+                </div>
+                <p className="mt-2 min-h-10 text-sm text-muted-foreground">{plan.ideal}</p>
                 <ul className="mt-5 flex-1 space-y-2.5 sm:mt-6 sm:space-y-3">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-start gap-2 text-sm">
@@ -421,8 +431,7 @@ function Index() {
                   ))}
                 </ul>
                 <Button
-                  className="mt-6 w-full"
-                  variant={isFree ? "outline" : "default"}
+                  className="mt-6 min-h-11 w-full"
                   asChild
                 >
                   <Link to="/register" search={{ plan: id, cycle: billing === "yearly" ? "yearly" : undefined }}>
@@ -432,6 +441,7 @@ function Index() {
               </div>
             );})}
           </div>
+          <p className="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-muted-foreground">Sans engagement — pour arrêter ou modifier votre formule, écrivez à <a href="mailto:support@joktaly.com" className="underline">support@joktaly.com</a> (voir <Link to="/cgv" className="underline">CGV et résiliation</Link>).</p>
         </div>
       </section>
 
@@ -454,7 +464,7 @@ function Index() {
             ].map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
-                className="flex flex-col items-center rounded-2xl border bg-card p-5 text-center shadow-[var(--shadow-card)]"
+                className="flex flex-col items-center rounded-lg border bg-card p-5 text-center shadow-[var(--shadow-card)]"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
                   <Icon className="h-6 w-6 text-primary" />
@@ -467,9 +477,14 @@ function Index() {
         </div>
       </section>
 
+      <nav aria-label="Informations de confiance" className="flex flex-wrap justify-center gap-3 py-5">
+        <Button variant="link" asChild><Link to="/confidentialite">Confidentialité</Link></Button>
+        <Button variant="link" asChild><Link to="/cgu">CGU</Link></Button>
+        <Button variant="link" asChild><Link to="/cgv">CGV et résiliation</Link></Button>
+      </nav>
       {/* CTA */}
       <section className="container mx-auto px-4 py-12 sm:py-20">
-        <div className="mx-auto max-w-2xl rounded-3xl border bg-card p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
+        <div className="mx-auto max-w-2xl rounded-lg border bg-card p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
           <h2 className="text-2xl font-bold md:text-3xl">Prêt à simplifier votre facturation ?</h2>
           <p className="mt-4 text-muted-foreground">
             Créez vos devis et suivez vos factures dans votre espace JOKTALY.
@@ -484,76 +499,36 @@ function Index() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="bg-muted/30 py-20">
+      <section id="faq" className="bg-muted/30 py-20">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">Questions fréquentes</h2>
-            <p className="mt-4 text-muted-foreground">
-              Tout ce que vous devez savoir pour bien démarrer avec JOKTALY.
-            </p>
-          </div>
-          <div className="mx-auto mt-10 max-w-3xl rounded-2xl border bg-card px-6 shadow-[var(--shadow-card)]">
-            <Accordion type="multiple" defaultValue={["faq-0"]} className="w-full">
-              {[
-                {
-                  q: "Comment fonctionne l'envoi WhatsApp ?",
-                  a: "Depuis un devis ou une facture enregistré, ouvrez le partage WhatsApp. Vérifiez le message pré-rempli, téléchargez le PDF et joignez-le vous-même dans WhatsApp. L’envoi reste à confirmer dans WhatsApp ; aucun lien public sécurisé n’est généré.",
-                },
-                {
-                  q: "Puis-je mettre mon logo sur les devis PDF ?",
-                  a: "Oui. Importez une image PNG ou JPEG dans les Paramètres entreprise. Le logo enregistré est repris sur vos devis et factures PDF ; vérifiez le rendu dans l’aperçu.",
-                },
-                {
-                  q: "Que se passe-t-il si je dépasse ma limite mensuelle ?",
-                  a: "La création est bloquée quand le quota est atteint. Vos documents existants restent accessibles. Le compteur mensuel repart au mois suivant ; une formule supérieure augmente le quota après son activation.",
-                },
-                {
-                  q: "Mes données sont-elles sécurisées ?",
-                  a: "Vos échanges avec le site sont chiffrés par HTTPS. L’accès à vos documents nécessite votre compte. Cela ne signifie pas un chiffrement de bout en bout et ne garantit pas une fréquence de sauvegarde.",
-                },
-                {
-                  q: "Puis-je exporter mes données en Excel ?",
-                  a: "L’export Excel / CSV n’est pas disponible actuellement. Vous pouvez télécharger vos devis et factures en PDF.",
-                },
-                {
-                  q: "Comment annuler mon abonnement ?",
-                  a: "Il n’y a pas de bouton d’annulation automatique dans le tableau de bord. Pour demander l’arrêt ou une modification de votre abonnement, écrivez à support@joktaly.com.",
-                },
-                {
-                  q: "Comment puis-je payer mon abonnement ?",
-                  a: "La page de paiement affiche le montant et ouvre un lien Wave. La validation du paiement et l’activation de la formule sont manuelles. Orange Money, Free Money et carte bancaire ne sont pas intégrés pour l’abonnement. Les paiements de vos clients sont enregistrés manuellement, sans encaissement en ligne par JOKTALY.",
-                },
-                {
-                  q: "Est-ce que JOKTALY fonctionne sans connexion rapide ?",
-                  a: "Une connexion Internet est nécessaire pour accéder à votre compte et enregistrer vos documents. Les performances dépendent de votre appareil et du réseau ; le fonctionnement hors ligne et les performances en 3G ne sont pas garantis.",
-                },
-              ].map((item, i) => (
-                <AccordionItem key={i} value={`faq-${i}`} className="[&>div[data-state=closed]]:hidden">
-                  <AccordionTrigger className="text-base font-semibold text-left">
-                    {item.q}
-                  </AccordionTrigger>
-                  <AccordionContent forceMount className="text-sm text-foreground/80 leading-relaxed">
-                    {item.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+          <div className="mx-auto max-w-3xl text-center"><h2 className="text-3xl font-bold md:text-4xl">Questions fréquentes</h2><p className="mt-4 text-muted-foreground">Tout ce que vous devez savoir pour bien démarrer avec JOKTALY.</p></div>
+          <div className="mx-auto mt-10 max-w-3xl space-y-8">
+            {["Démarrer", "Paiement", "Données"].map((theme) => <div key={theme}>
+              <h3 className="mb-2 text-lg font-semibold">{theme}</h3>
+              <Accordion type="multiple" className="border-t">
+                {LANDING_FAQ.filter((item) => item.theme === theme).map((item) => <AccordionItem key={item.q} value={item.q} className="[&>div[data-state=closed]]:hidden">
+                  <AccordionTrigger className="min-h-11 text-left text-base font-semibold">{item.q}</AccordionTrigger>
+                  <AccordionContent forceMount className="text-sm leading-relaxed text-foreground">{item.a}</AccordionContent>
+                </AccordionItem>)}
+              </Accordion>
+            </div>)}
           </div>
         </div>
       </section>
+      </main>
 
       {/* Footer */}
-      <footer className="border-t bg-card py-12">
+      <footer className="border-t bg-card py-12 pb-28 lg:pb-12">
         <div className="container mx-auto px-4">
           <div className="max-w-md">
             <div className="flex items-center gap-2">
-              <img src="/joktaly-insigne.png" alt="Logo JOKTALY dans l'aperçu d'un devis" className="h-8 w-8 object-contain" />
+              <img src="/joktaly-insigne.png" width={64} height={64} loading="lazy" alt="Logo JOKTALY en pied de page" className="h-8 w-8 object-contain" />
               <span className="text-lg font-bold">JOKTALY</span>
             </div>
             <p className="mt-3 text-sm text-muted-foreground">
               L'outil de facturation pensé pour les entrepreneurs africains.
             </p>
+            <p className="mt-2 text-sm text-muted-foreground">Dakar, Sénégal</p>
             <div className="mt-4 flex flex-col gap-1 text-sm">
               <a
                 href="mailto:contact@joktaly.com"
@@ -577,56 +552,22 @@ function Index() {
               <Link key={l.to} to={l.to} className="hover:text-primary">{l.label}</Link>
             ))}
           </nav>
-          <p>
-            Made with <span aria-label="amour">❤️</span> pour l'Afrique
-          </p>
+
         </div>
       </footer>
 
       {/* Assistant IA en ligne */}
       <AiChatWidget />
 
-      {/* Exit intent popup */}
-      {showExitPopup && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 animate-fade-in"
-          onClick={() => setShowExitPopup(false)}
-        >
-          <div
-            className="relative w-full max-w-md rounded-2xl bg-card p-6 shadow-2xl animate-scale-in"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setShowExitPopup(false)}
-              aria-label="Fermer"
-              className="absolute right-3 top-3 rounded-full p-1 text-muted-foreground hover:bg-muted"
-            >
-              <X className="h-4 w-4" />
-            </button>
-            <div className="text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent/20 text-2xl">
-                🎁
-              </div>
-              <h3 className="mt-4 text-xl font-bold">Une dernière chose !</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Inscrivez-vous gratuitement pour créer vos devis dans les limites de la formule Gratuit.
-              </p>
-              <Button
-                className="mt-5 w-full bg-accent text-accent-foreground hover:bg-accent/90"
-                asChild
-              >
-                <Link to="/register" search={{ plan: undefined, cycle: undefined }}>Créer mon compte gratuit</Link>
-              </Button>
-              <button
-                onClick={() => setShowExitPopup(false)}
-                className="mt-3 text-xs text-muted-foreground hover:text-foreground"
-              >
-                Non merci
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {pastHero && <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"><Button className="min-h-11 w-full" asChild><Link to="/register" search={{ plan: undefined, cycle: undefined }}>Essayer gratuitement <ArrowRight className="size-4" /></Link></Button></div>}
+      <Dialog open={showExitPopup} onOpenChange={setShowExitPopup}>
+        <DialogContent className="public-landing [&>button]:min-h-11 [&>button]:min-w-11">
+          <DialogTitle>Une dernière chose !</DialogTitle>
+          <DialogDescription>Inscrivez-vous gratuitement pour créer vos devis dans les limites de la formule Gratuit.</DialogDescription>
+          <Button className="min-h-11" asChild><Link to="/register" search={{ plan: undefined, cycle: undefined }}>Créer mon compte gratuit</Link></Button>
+          <Button variant="ghost" className="min-h-11" onClick={() => setShowExitPopup(false)}>Non merci</Button>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
@@ -634,28 +575,23 @@ function Index() {
 function HeroVisual() {
   return (
     <div className="relative mx-auto w-full max-w-md md:max-w-lg">
-      <div
-        className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-accent/20 blur-3xl"
-        aria-hidden="true"
-      />
-      <figure className="relative overflow-hidden rounded-[2rem] border border-white/20 shadow-2xl ring-1 ring-white/10">
+      <figure className="relative overflow-hidden rounded-[2rem] border border-secondary-foreground/30 shadow-[var(--shadow-elegant)]">
         <img
           src={heroImage}
           alt="Illustration d’une entrepreneure préparant un devis sur son téléphone"
-          width={1280}
-          height={1280}
+          width={960}
+          height={960}
+          fetchPriority="high"
           className="aspect-[16/11] w-full object-cover sm:aspect-square"
         />
-        <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4 text-left text-xs text-white/90">
-          Exemple d’usage — atelier à Dakar
-        </figcaption>
       </figure>
+      <p className="mt-3 pb-8 text-xs leading-relaxed text-secondary-foreground">Exemple d’usage : une couturière à Dakar prépare son devis avant que le client ne quitte sa boutique.</p>
 
       {/* Carte devis flottante */}
-      <div className="absolute -bottom-8 -left-2 w-[15rem] rounded-2xl border bg-card p-3.5 text-card-foreground shadow-2xl sm:-left-8 sm:w-[17rem] sm:p-4">
+      <div className="absolute -bottom-8 -left-2 w-[15rem] rounded-lg border bg-card p-3.5 text-card-foreground shadow-2xl sm:-left-8 sm:w-[17rem] sm:p-4">
         <div className="flex items-center justify-between gap-2 border-b pb-2">
           <div className="flex items-center gap-2">
-            <img src="/joktaly-insigne.png" alt="" className="h-6 w-6 object-contain" />
+            <img src="/joktaly-insigne.png" width={64} height={64} alt="Logo JOKTALY dans l’exemple de devis" className="h-6 w-6 object-contain" />
             <span className="text-sm font-bold">JOKTALY</span>
           </div>
           <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
@@ -667,7 +603,7 @@ function HeroVisual() {
           <span className="text-[10px] font-semibold uppercase tracking-wide">Total TTC</span>
           <span className="text-sm font-bold tabular-nums">{fmtFcfa(DEMO_DEVIS.total)}</span>
         </div>
-        <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 text-[11px] font-semibold text-success">
+        <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 text-[11px] font-semibold text-foreground">
           <Send className="h-3 w-3" /> Exemple de devis
         </span>
       </div>
@@ -676,7 +612,7 @@ function HeroVisual() {
 }
 
 function UserStoriesSection() {
-  const { ref, inView } = useInView<HTMLElement>({ threshold: 0.15 });
+
 
   const stories = [
     {
@@ -697,7 +633,6 @@ function UserStoriesSection() {
 
   return (
     <section
-      ref={ref}
       className="container mx-auto px-4 py-10 sm:py-20"
       aria-labelledby="user-stories-title"
     >
@@ -717,28 +652,26 @@ function UserStoriesSection() {
       </div>
 
       <div
-        className={`mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2 ${
-          inView ? "animate-fade-in-up" : "opacity-0"
-        }`}
+        className="mt-8 grid gap-6 sm:mt-10 sm:grid-cols-2"
       >
         {stories.map((story) => (
           <figure
             key={story.name}
-            className="group overflow-hidden rounded-2xl border bg-card shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-lg"
+            className="group overflow-hidden rounded-lg border bg-card shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-lg"
           >
             <div className="relative aspect-[16/11] overflow-hidden sm:aspect-[4/3]">
               <img
                 src={story.image}
                 alt={story.alt}
-                width={800}
-                height={600}
+                width={960}
+                height={960}
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
             </div>
             <figcaption className="p-4 sm:p-6">
-              <p className="mb-2 text-xs text-muted-foreground">Exemple d’usage</p>
+              <p className="mb-3 inline-block rounded-md bg-muted px-2 py-1 text-xs font-medium text-foreground">Exemple d’usage — témoignage fictif</p>
               <blockquote>
                 <p className="text-base font-semibold leading-snug text-foreground sm:text-lg">
                   « {story.legend} »

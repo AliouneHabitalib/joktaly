@@ -1,0 +1,39 @@
+/* Public-only styles: preserve the connected application's theme and motion. */
+.public-landing {
+  letter-spacing: 0;
+}
+.public-landing .landing-hero {
+  background: var(--secondary);
+}
+.public-landing section[id] {
+  scroll-margin-top: 6rem;
+}
+html:has(.public-landing) {
+  scroll-behavior: smooth;
+}
+.public-landing a:focus-visible,
+.public-landing button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.public-landing .landing-hero a:focus-visible,
+.public-landing .landing-hero button:focus-visible {
+  outline-color: var(--accent);
+}
+body:has(.public-landing) > [data-radix-popper-content-wrapper] {
+  letter-spacing: 0;
+}
+@media (max-width: 1023px) {
+  .public-landing > .fixed.bottom-6 {
+    bottom: 5.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.public-landing) { scroll-behavior: auto; }
+  .public-landing *,
+  .public-landing *::before,
+  .public-landing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -14,3 +14,7 @@
 - [x] Lot 4 — pages publiques et juridiques (raison sociale exacte et adresse détaillée à confirmer)
 - [x] Trésorerie réelle — paiements de dépenses datés, solde de départ
 - [x] Lot 5 — pays, numéros internationaux, TVA par pays (taux indicatifs modifiables)
+
+## Accueil public
+- [ ] Navigation, hero, tarifs, confiance, FAQ, SEO et accessibilité ; modèle vierge et vérifications.
+- [ ] Restriction front des statistiques avancées à Business, sans changement en base.

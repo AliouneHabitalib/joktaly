@@ -15,5 +15,13 @@ Disallow: /paiement
 Disallow: /auth/
 Disallow: /print/
 Disallow: /api/
+Disallow: /app
+Disallow: /depenses
+Disallow: /stocks
+Disallow: /fournisseurs
+Disallow: /rapports
+Disallow: /choisir-formule
+Disallow: /mot-de-passe-oublie
+Disallow: /reinitialiser-mot-de-passe
 
 Sitemap: https://www.joktaly.com/sitemap.xml
