@@ -24,12 +24,13 @@ export type Database = {
           paid_at: string | null
           plan: string
           provider: string
-          provider_response: Json
+          provider_response: NonNullable<Json>
           provider_token: string | null
           statut: string
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           cycle?: string
@@ -39,7 +40,7 @@ export type Database = {
           paid_at?: string | null
           plan: string
           provider?: string
-          provider_response?: Json
+          provider_response?: NonNullable<Json>
           provider_token?: string | null
           statut?: string
           updated_at?: string
@@ -54,7 +55,7 @@ export type Database = {
           paid_at?: string | null
           plan?: string
           provider?: string
-          provider_response?: Json
+          provider_response?: NonNullable<Json>
           provider_token?: string | null
           statut?: string
           updated_at?: string
@@ -68,17 +69,18 @@ export type Database = {
           entreprise_id: string | null
           id: string
           message: string | null
-          metadata: Json
+          metadata: NonNullable<Json>
           target_id: string | null
           type: Database["public"]["Enums"]["activity_type"]
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entreprise_id?: string | null
           id?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           target_id?: string | null
           type: Database["public"]["Enums"]["activity_type"]
           user_id?: string | null
@@ -88,7 +90,7 @@ export type Database = {
           entreprise_id?: string | null
           id?: string
           message?: string | null
-          metadata?: Json
+          metadata?: NonNullable<Json>
           target_id?: string | null
           type?: Database["public"]["Enums"]["activity_type"]
           user_id?: string | null
@@ -112,6 +114,7 @@ export type Database = {
           ville: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           adresse?: string | null
           created_at?: string
@@ -168,6 +171,7 @@ export type Database = {
           montant_paye: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           categorie?: string
           created_at?: string
@@ -220,6 +224,7 @@ export type Database = {
           mode: string | null
           montant: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date_paiement?: string
@@ -269,6 +274,7 @@ export type Database = {
           tva_taux: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           conditions_paiement?: string | null
@@ -344,6 +350,7 @@ export type Database = {
           tva_taux: number
           unite: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -387,7 +394,7 @@ export type Database = {
           couleur_primaire: string
           created_at: string
           devise: string
-          document_settings: Json
+          document_settings: NonNullable<Json>
           email: string | null
           id: string
           logo_url: string | null
@@ -405,13 +412,14 @@ export type Database = {
           user_id: string
           ville: string | null
         }
+        ComputedFields: never
         Insert: {
           adresse?: string | null
           coordonnees_bancaires?: string | null
           couleur_primaire?: string
           created_at?: string
           devise?: string
-          document_settings?: Json
+          document_settings?: NonNullable<Json>
           email?: string | null
           id?: string
           logo_url?: string | null
@@ -435,7 +443,7 @@ export type Database = {
           couleur_primaire?: string
           created_at?: string
           devise?: string
-          document_settings?: Json
+          document_settings?: NonNullable<Json>
           email?: string | null
           id?: string
           logo_url?: string | null
@@ -481,6 +489,7 @@ export type Database = {
           tva_taux: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           conditions_paiement?: string | null
@@ -569,6 +578,7 @@ export type Database = {
           tva_taux: number
           unite: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
@@ -617,6 +627,7 @@ export type Database = {
           telephone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           adresse?: string | null
           created_at?: string
@@ -660,6 +671,7 @@ export type Database = {
           notes: string | null
           reference: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date_paiement?: string
@@ -703,6 +715,7 @@ export type Database = {
           unite: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -749,6 +762,7 @@ export type Database = {
           telephone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -786,6 +800,7 @@ export type Database = {
           unite: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entreprise_id: string
@@ -830,6 +845,7 @@ export type Database = {
           quantite: number
           type: string
         }
+        ComputedFields: never
         Insert: {
           article_id: string
           created_at?: string
@@ -864,6 +880,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
