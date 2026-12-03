@@ -16,5 +16,5 @@
 - [x] Lot 5 — pays, numéros internationaux, TVA par pays (taux indicatifs modifiables)
 
 ## Accueil public
-- [ ] Navigation, hero, tarifs, confiance, FAQ, SEO et accessibilité ; modèle vierge et vérifications.
-- [ ] Restriction front des statistiques avancées à Business, sans changement en base.
+- [x] Navigation, hero, tarifs, confiance, FAQ, SEO et accessibilité ; modèle vierge et vérifications.
+- [x] Restriction front des statistiques avancées à Business, sans changement en base.
