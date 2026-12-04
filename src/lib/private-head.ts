@@ -10,6 +10,8 @@ export function privateHead(title: string, description: string) {
       { name: "robots", content: "noindex, nofollow" },
       { property: "og:title", content: `${title} — JOKTALY` },
       { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   });
 }

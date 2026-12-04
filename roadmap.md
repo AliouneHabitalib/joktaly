@@ -18,3 +18,8 @@
 ## Accueil public
 - [x] Navigation, hero, tarifs, confiance, FAQ, SEO et accessibilité ; modèle vierge et vérifications.
 - [x] Restriction front des statistiques avancées à Business, sans changement en base.
+
+## Optimisation et correction — décembre 2026
+- [x] Vérifier les erreurs et limiter les rechargements inutiles ; conserver les caches au renouvellement de session.
+- [x] Charger l’assistant au premier clic, traduire les écrans d’erreur et rendre le menu mobile défilable.
+- [x] 61 tests réussis ; douze pages connectées ouvertes à 375 px, navigation tableau de bord → devis, erreur réseau de connexion et accueil à 617 px vérifiés ; aucun changement de données ni paiement testé.

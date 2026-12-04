@@ -4,8 +4,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { buildPdfDoc } from "@/lib/devis-facture-shared";
 import { PrintDocument } from "@/components/print-document";
 import type { PdfDoc } from "@/lib/pdf";
+import { privateHead } from "@/lib/private-head";
 
 export const Route = createFileRoute("/print/devis/$id")({
+  head: privateHead("Imprimer un devis", "Version imprimable de votre devis JOKTALY."),
   component: PrintDevisPage,
 });
 

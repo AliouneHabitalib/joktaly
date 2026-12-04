@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { InteractiveDemo } from "@/components/interactive-demo";
 import { MobileMockup } from "@/components/mobile-mockup";
-import { AiChatWidget } from "@/components/ai-chat-widget";
+import { DeferredChatWidget } from "@/components/deferred-chat-widget";
 import heroAsset from "@/assets/hero-entrepreneur.webp.asset.json";
 const heroImage = heroAsset.url;
 import coiffeuseAsset from "@/assets/hero-coiffeuse.webp.asset.json";
@@ -557,7 +557,7 @@ function Index() {
       </footer>
 
       {/* Assistant IA en ligne */}
-      <AiChatWidget />
+      <DeferredChatWidget elevated={pastHero} />
 
       {pastHero && <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"><Button className="min-h-11 w-full" asChild><Link to="/register" search={{ plan: undefined, cycle: undefined }}>Essayer gratuitement <ArrowRight className="size-4" /></Link></Button></div>}
       <Dialog open={showExitPopup} onOpenChange={setShowExitPopup}>

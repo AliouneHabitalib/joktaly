@@ -29,8 +29,8 @@ const SUGGESTIONS = [
 const WELCOME =
   "Bonjour 👋 Je suis Tera, l'assistant JOKTALY. Posez-moi votre question sur les devis, les factures ou les tarifs.";
 
-export function AiChatWidget() {
-  const [open, setOpen] = useState(false);
+export function AiChatWidget({ initialOpen = false, elevated = false }: { initialOpen?: boolean; elevated?: boolean }) {
+  const [open, setOpen] = useState(initialOpen);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(false);
   const ask = useServerFn(askAssistant);
@@ -61,24 +61,24 @@ export function AiChatWidget() {
   return (
     <>
       {open && (
-        <div className="fixed inset-x-3 bottom-3 z-50 flex max-h-[80vh] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl sm:inset-x-auto sm:bottom-24 sm:right-5 sm:h-[540px] sm:w-[380px]">
+        <div role="dialog" aria-label="Assistant JOKTALY" className="fixed inset-x-3 bottom-3 z-50 flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden rounded-2xl border bg-card shadow-2xl sm:inset-x-auto sm:bottom-24 sm:right-5 sm:h-[540px] sm:w-[380px]">
           <div className="flex items-center justify-between gap-3 bg-secondary px-4 py-3 text-secondary-foreground">
             <div className="flex items-center gap-2.5">
               <img src="/joktaly-insigne.png" alt="" className="h-8 w-8 rounded-lg bg-card/10 object-contain p-1" />
               <div className="leading-tight">
                 <p className="text-sm font-semibold">Assistant Tera</p>
                 <p className="flex items-center gap-1.5 text-xs opacity-80">
-                  <span className="h-1.5 w-1.5 rounded-full bg-success" /> En ligne · réponse immédiate
+                  <span className="h-1.5 w-1.5 rounded-full bg-success" /> Assistant IA
                 </p>
               </div>
             </div>
-            <button
+            <Button variant="ghost" size="icon"
               onClick={() => setOpen(false)}
               aria-label="Fermer le chat"
-              className="rounded-full p-1.5 transition-colors hover:bg-card/15"
+              className="min-h-11 min-w-11 rounded-full hover:bg-card/15"
             >
               <X className="h-4 w-4" />
-            </button>
+            </Button>
           </div>
 
           <Conversation className="flex-1">
@@ -146,7 +146,7 @@ export function AiChatWidget() {
       <Button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Fermer l'assistant en ligne" : "Ouvrir l'assistant en ligne"}
-        className="fixed bottom-5 right-5 z-40 h-auto gap-2 rounded-full px-4 py-3 shadow-lg transition-transform hover:scale-105"
+        className={`fixed right-5 z-40 min-h-11 h-auto gap-2 rounded-full px-4 py-3 shadow-lg motion-safe:transition-transform motion-safe:hover:scale-105 ${elevated ? "bottom-24 lg:bottom-5" : "bottom-5"}`}
       >
         {open ? <X className="h-5 w-5" /> : <MessagesSquare className="h-5 w-5" />}
         <span className="hidden sm:inline">{open ? "Fermer" : "Assistant en ligne"}</span>

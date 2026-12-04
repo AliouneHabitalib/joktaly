@@ -32,10 +32,11 @@ export function AppShell() {
     queryKey: ["is-admin", user?.id],
     enabled: !!user?.id,
     queryFn: async () => {
+      if (!user) return false;
       const { data } = await supabase
         .from("user_roles")
         .select("role")
-        .eq("user_id", user!.id)
+        .eq("user_id", user.id)
         .eq("role", "admin")
         .maybeSingle();
       return !!data;
@@ -110,14 +111,14 @@ export function AppShell() {
                   <X className="h-5 w-5" />
                 </Button>
               </div>
-              <nav className="flex-1 space-y-1 p-3">
+              <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto p-3">
                 {nav.map(({ to, label, icon: Icon }) => (
                   <Link
                     key={to}
                     to={to}
                     onClick={() => setMobileOpen(false)}
                     className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium",
+                      "flex min-h-11 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium",
                       isActive(to) ? "bg-sidebar-accent" : "hover:bg-sidebar-accent/50",
                     )}
                   >

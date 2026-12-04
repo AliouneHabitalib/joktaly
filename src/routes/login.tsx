@@ -28,6 +28,7 @@ export const Route = createFileRoute("/login")({
       },
       { property: "og:url", content: "https://www.joktaly.com/login" },
       { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "Connexion — JOKTALY" },
       {
         name: "twitter:description",
@@ -52,11 +53,16 @@ function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    setLoading(false);
-    if (error) return toast.error(authErrorFr(error.message));
-    toast.success("Connexion réussie");
-    navigate({ to: "/dashboard" });
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) return toast.error(authErrorFr(error.message));
+      toast.success("Connexion réussie");
+      await navigate({ to: "/dashboard" });
+    } catch {
+      toast.error("Impossible de vous connecter. Vérifiez votre connexion, puis réessayez.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

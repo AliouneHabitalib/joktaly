@@ -7,3 +7,5 @@
 - Stock quantities change only through stock_mouvements (a trigger applies them and refuses negative stock), so history and quantity stay consistent.
 - Expense montant_paye is derived from depenses_paiements by trigger (client values ignored on update), so cash-out dates stay exact.
 - Keep public FAQ content and structured data in one browser-safe module so visible answers and search metadata stay consistent; public blank downloads reuse the PDF generator without persistence.
+- Classify auth events with authCacheAction: preserve cache on token refresh/focus, clear on account changes, and defer dependent reads outside auth callbacks to avoid redundant loads and cross-account cache reuse.
+- Load the AI chat interface through DeferredChatWidget only after its first click so rich-text dependencies do not slow initial navigation.
