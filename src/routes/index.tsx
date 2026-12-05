@@ -12,12 +12,12 @@ import {
 import { InteractiveDemo } from "@/components/interactive-demo";
 import { MobileMockup } from "@/components/mobile-mockup";
 import { DeferredChatWidget } from "@/components/deferred-chat-widget";
-import heroAsset from "@/assets/hero-entrepreneur.webp.asset.json";
-const heroImage = heroAsset.url;
-import coiffeuseAsset from "@/assets/hero-coiffeuse.webp.asset.json";
-const coiffeuseImage = coiffeuseAsset.url;
-import menuisierAsset from "@/assets/hero-menuisier.webp.asset.json";
-const menuisierImage = menuisierAsset.url;
+import heroAssetUrl from "@/assets/hero-entrepreneur.webp";
+const heroImage = heroAssetUrl;
+import coiffeuseAssetUrl from "@/assets/hero-coiffeuse.webp";
+const coiffeuseImage = coiffeuseAssetUrl;
+import menuisierAssetUrl from "@/assets/hero-menuisier.webp";
+const menuisierImage = menuisierAssetUrl;
 import { DEMO_DEVIS, fmtFcfa } from "@/lib/demo-data";
 import { PRICING, monthlyPrice, chargedAmount } from "@/lib/pricing";
 import { PUBLIC_PLANS } from "@/lib/plans";
