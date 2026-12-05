@@ -12,13 +12,13 @@ import {
 import { InteractiveDemo } from "@/components/interactive-demo";
 import { MobileMockup } from "@/components/mobile-mockup";
 import { DeferredChatWidget } from "@/components/deferred-chat-widget";
-import heroAssetUrl from "@/assets/hero-entrepreneur.webp";
-const heroImage = heroAssetUrl;
+import { LiveQuote } from "@/components/landing/live-quote";
+import { HowItWorks } from "@/components/landing/how-it-works";
+import { useReveal } from "@/hooks/use-reveal";
 import coiffeuseAssetUrl from "@/assets/hero-coiffeuse.webp";
 const coiffeuseImage = coiffeuseAssetUrl;
 import menuisierAssetUrl from "@/assets/hero-menuisier.webp";
 const menuisierImage = menuisierAssetUrl;
-import { DEMO_DEVIS, fmtFcfa } from "@/lib/demo-data";
 import { PRICING, monthlyPrice, chargedAmount } from "@/lib/pricing";
 import { PUBLIC_PLANS } from "@/lib/plans";
 import { LANDING_NAV, LANDING_FAQ, LANDING_SCHEMA, downloadPublicBlankQuote } from "@/lib/landing-content";
@@ -85,6 +85,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useReveal();
   const heroRef = useRef<HTMLElement>(null);
   const [pastHero, setPastHero] = useState(false);
   const [blankBusy, setBlankBusy] = useState(false);
@@ -164,7 +165,7 @@ function Index() {
               <Check className="h-3.5 w-3.5 text-accent" />
               <span>Fait à Dakar, pour les entrepreneurs d'Afrique francophone</span>
             </div>
-            <h1 className="mt-4 text-[2rem] font-bold leading-[1.1] sm:text-5xl md:text-6xl">
+            <h1 className="mt-5 text-display font-extrabold">
               Vous faites le travail.
               <br />
               <span className="text-accent">Nous faisons la paperasse.</span>
@@ -212,9 +213,14 @@ function Index() {
               ))}
             </div>
           </div>
-          <HeroVisual />
+          <div>
+            <LiveQuote />
+            <p className="mx-auto mt-6 max-w-md text-center text-xs leading-relaxed text-secondary-foreground/90">Exemple d’usage : une couturière à Dakar prépare son devis avant que le client ne quitte sa boutique.</p>
+          </div>
         </div>
       </section>
+
+      <HowItWorks />
 
       <UserStoriesSection />
 
@@ -226,7 +232,7 @@ function Index() {
           { icon: Users, title: "Clients", desc: "Historique complet, WhatsApp intégré" },
           { icon: BarChart3, title: "Statistiques", desc: "CA, impayés, conversion devis" },
         ].map(({ icon: Icon, title, desc }) => (
-          <div key={title} className="rounded-lg border bg-card p-6 shadow-[var(--shadow-card)]">
+          <div key={title} className="reveal lift rounded-3xl border bg-card p-6 shadow-[var(--shadow-card)]">
             <Icon className="mb-3 h-8 w-8 text-primary" />
             <h3 className="font-semibold">{title}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
@@ -241,7 +247,7 @@ function Index() {
             <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
               Démo interactive
             </span>
-            <h2 className="mt-3 text-3xl font-bold md:text-4xl">
+            <h2 className="mt-3 text-title font-bold">
               Un exemple de devis de chantier, du premier clic au partage
             </h2>
             <p className="mt-3 text-muted-foreground">
@@ -277,7 +283,7 @@ function Index() {
       <section className="bg-muted/30 py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">Pourquoi choisir JOKTALY ?</h2>
+            <h2 className="text-title font-bold">Pourquoi choisir JOKTALY ?</h2>
             <p className="mt-4 text-muted-foreground">
               L'outil de facturation pensé pour vous faire gagner du temps et de l'argent.
             </p>
@@ -338,7 +344,7 @@ function Index() {
       {/* Pour qui ? */}
       <section className="container mx-auto px-4 py-20">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold md:text-4xl">Pour qui ?</h2>
+          <h2 className="text-title font-bold">Pour qui ?</h2>
           <p className="mt-4 text-muted-foreground">
             JOKTALY s'adresse à tous les professionnels qui veulent facturer simplement et professionnellement.
           </p>
@@ -371,7 +377,7 @@ function Index() {
       <section id="tarifs" className="py-12 sm:py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">Tarifs</h2>
+            <h2 className="text-title font-bold">Tarifs</h2>
             <p className="mt-3 text-lg font-medium">Choisissez la formule adaptée à votre activité</p>
             <p className="mt-2 text-muted-foreground">
               Commencez gratuitement et évoluez selon vos besoins
@@ -449,7 +455,7 @@ function Index() {
       <section className="bg-muted/30 py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-3xl font-bold md:text-4xl">Confiance & sécurité</h2>
+            <h2 className="text-title font-bold">Confiance & sécurité</h2>
             <p className="mt-4 text-muted-foreground">
               Des informations claires sur vos documents, vos échanges et notre assistance.
             </p>
@@ -501,7 +507,7 @@ function Index() {
 
       <section id="faq" className="bg-muted/30 py-20">
         <div className="container mx-auto px-4">
-          <div className="mx-auto max-w-3xl text-center"><h2 className="text-3xl font-bold md:text-4xl">Questions fréquentes</h2><p className="mt-4 text-muted-foreground">Tout ce que vous devez savoir pour bien démarrer avec JOKTALY.</p></div>
+          <div className="mx-auto max-w-3xl text-center"><h2 className="text-title font-bold">Questions fréquentes</h2><p className="mt-4 text-muted-foreground">Tout ce que vous devez savoir pour bien démarrer avec JOKTALY.</p></div>
           <div className="mx-auto mt-10 max-w-3xl space-y-8">
             {["Démarrer", "Paiement", "Données"].map((theme) => <div key={theme}>
               <h3 className="mb-2 text-lg font-semibold">{theme}</h3>
@@ -568,45 +574,6 @@ function Index() {
           <Button variant="ghost" className="min-h-11" onClick={() => setShowExitPopup(false)}>Non merci</Button>
         </DialogContent>
       </Dialog>
-    </div>
-  );
-}
-
-function HeroVisual() {
-  return (
-    <div className="relative mx-auto w-full max-w-md md:max-w-lg">
-      <figure className="relative overflow-hidden rounded-[2rem] border border-secondary-foreground/30 shadow-[var(--shadow-elegant)]">
-        <img
-          src={heroImage}
-          alt="Illustration d’une entrepreneure préparant un devis sur son téléphone"
-          width={960}
-          height={960}
-          fetchPriority="high"
-          className="aspect-[16/11] w-full object-cover sm:aspect-square"
-        />
-      </figure>
-      <p className="mt-3 pb-8 text-xs leading-relaxed text-secondary-foreground">Exemple d’usage : une couturière à Dakar prépare son devis avant que le client ne quitte sa boutique.</p>
-
-      {/* Carte devis flottante */}
-      <div className="absolute -bottom-8 -left-2 w-[15rem] rounded-lg border bg-card p-3.5 text-card-foreground shadow-2xl sm:-left-8 sm:w-[17rem] sm:p-4">
-        <div className="flex items-center justify-between gap-2 border-b pb-2">
-          <div className="flex items-center gap-2">
-            <img src="/joktaly-insigne.png" width={64} height={64} alt="Logo JOKTALY dans l’exemple de devis" className="h-6 w-6 object-contain" />
-            <span className="text-sm font-bold">JOKTALY</span>
-          </div>
-          <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-            {DEMO_DEVIS.numero}
-          </span>
-        </div>
-        <p className="mt-2.5 truncate text-xs font-semibold">{DEMO_DEVIS.client}</p>
-        <div className="mt-2 flex items-center justify-between rounded-lg bg-primary/10 px-2.5 py-2 text-primary">
-          <span className="text-[10px] font-semibold uppercase tracking-wide">Total TTC</span>
-          <span className="text-sm font-bold tabular-nums">{fmtFcfa(DEMO_DEVIS.total)}</span>
-        </div>
-        <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-1 text-[11px] font-semibold text-foreground">
-          <Send className="h-3 w-3" /> Exemple de devis
-        </span>
-      </div>
     </div>
   );
 }
