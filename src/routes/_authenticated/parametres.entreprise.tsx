@@ -487,7 +487,7 @@ function ParametresEntreprisePage() {
         </CardContent>
       </Card>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-col-reverse gap-2 border-t bg-background/95 px-4 py-3 backdrop-blur sm:mx-0 sm:flex-row sm:justify-end sm:rounded-lg sm:border sm:px-4">
+      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] md:bottom-0 -mx-4 flex flex-col-reverse gap-2 border-t bg-background/95 px-4 py-3 backdrop-blur sm:mx-0 sm:flex-row sm:justify-end sm:rounded-lg sm:border sm:px-4">
         <Button variant="outline" onClick={handleReset} disabled={saving}>
           <RotateCcw className="h-4 w-4" /> Réinitialiser
         </Button>

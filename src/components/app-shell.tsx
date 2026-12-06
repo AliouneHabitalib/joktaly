@@ -1,5 +1,5 @@
 import { Link, useRouterState, useNavigate, Outlet } from "@tanstack/react-router";
-import { LayoutDashboard, FileText, Receipt, Users, Package, BarChart3, Settings, HelpCircle, LogOut, Menu, X, ScrollText, Wallet, Boxes, Truck, FileBarChart } from "lucide-react";
+import { LayoutDashboard, FileText, Receipt, Users, Package, BarChart3, Settings, HelpCircle, LogOut, Menu, X, ScrollText, Wallet, Boxes, Truck, FileBarChart, Plus } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -21,6 +21,14 @@ const NAV = [
   { to: "/rapports", label: "Rapports", icon: FileBarChart },
   { to: "/parametres/entreprise", label: "Paramètres", icon: Settings },
   { to: "/aide", label: "Aide", icon: HelpCircle },
+] as const;
+
+const BOTTOM_NAV = [
+  { to: "/dashboard", label: "Accueil", icon: LayoutDashboard },
+  { to: "/devis", label: "Devis", icon: FileText },
+  { to: "new", label: "Nouveau", icon: Plus },
+  { to: "/factures", label: "Factures", icon: Receipt },
+  { to: "/clients", label: "Clients", icon: Users },
 ] as const;
 
 export function AppShell() {
@@ -136,9 +144,45 @@ export function AppShell() {
           </div>
         )}
 
-        <main className="flex-1 overflow-auto p-4 md:p-8">
+        <main className="flex-1 overflow-auto p-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:p-8">
           <Outlet />
         </main>
+
+        <nav
+          aria-label="Navigation principale"
+          className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        >
+          <div className="grid grid-cols-5 items-end">
+            {BOTTOM_NAV.map((item) =>
+              item.to === "new" ? (
+                <Link
+                  key="new"
+                  to="/devis/$id"
+                  params={{ id: "new" }}
+                  aria-label="Nouveau devis"
+                  className="flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-primary"
+                >
+                  <span className="-mt-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-card">
+                    <Plus className="h-6 w-6" />
+                  </span>
+                  Devis
+                </Link>
+              ) : (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={cn(
+                    "flex min-h-14 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors",
+                    pathname.startsWith(item.to) ? "text-primary" : "text-muted-foreground",
+                  )}
+                >
+                  <item.icon className="h-5 w-5" />
+                  {item.label}
+                </Link>
+              ),
+            )}
+          </div>
+        </nav>
       </div>
     </div>
   );
