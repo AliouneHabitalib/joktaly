@@ -1,5 +1,14 @@
 # Roadmap
 
+## Corrections de l’audit transmis — décembre 2026
+- [ ] Paiements : vérifier les possibilités officielles ; automatisation conditionnée à un accès marchand Wave/Orange Money.
+- [ ] Clarifier le comparatif des offres et les fonctions à venir, sans changer prix ni droits.
+- [ ] Accueil : capture réelle, démonstration vidéo, fonctions et informations de confiance vérifiables.
+- [ ] Simplifier le partage des PDF avec un repli téléchargement/WhatsApp.
+- [ ] SEO : guides ciblés, liens internes, sitemap et métadonnées.
+- [ ] Contrôler les parcours modifiés sur mobile et ordinateur, les tests et les mesures de performance.
+- [ ] Témoignages autorisés et support WhatsApp : attendre les contenus et le numéro fournis par le propriétaire.
+
 - [x] Unifier les formules, leurs limites et leurs affichages ; vérifier par tests et sur téléphone.
 
 - [x] Remplacer l'icône d'onglet (favicon) par l'insigne JOKTALY — vérifié : les deux fichiers servis sont les nouveaux
