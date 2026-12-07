@@ -49,6 +49,7 @@ const downloadPdf = async (...a: Parameters<typeof import("@/lib/pdf").downloadP
 const downloadBlankPdf = async (...a: Parameters<typeof import("@/lib/pdf").downloadBlankPdf>) => (await import("@/lib/pdf")).downloadBlankPdf(...a);
 import { buildPdfDoc, toPdfEntreprise } from "@/lib/devis-facture-shared";
 import { buildDocumentMessage, buildRelanceMessage } from "@/lib/whatsapp";
+import { prepareDocumentFile } from "@/lib/document-share";
 import { WhatsappShareDialog, type WhatsappSharePayload } from "@/components/whatsapp-share-dialog";
 import { ListSkeleton } from "./devis.index";
 
@@ -171,6 +172,7 @@ function FacturesListPage() {
       phone: client?.whatsapp || client?.telephone || "",
       country: client?.pays || entreprise.pays,
       title: relance ? `Relancer le client — ${f.numero}` : `Envoyer la facture ${f.numero}`,
+      prepareFile: async () => prepareDocumentFile(await buildPdfDoc({ type: "facture", id: f.id, entreprise })),
       message: (relance ? buildRelanceMessage : buildDocumentMessage)({
         type: "facture",
         numero: f.numero,

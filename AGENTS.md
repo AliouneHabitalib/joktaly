@@ -10,3 +10,4 @@
 - Classify auth events with authCacheAction: preserve cache on token refresh/focus, clear on account changes, and defer dependent reads outside auth callbacks to avoid redundant loads and cross-account cache reuse.
 - Load the AI chat interface through DeferredChatWidget only after its first click so rich-text dependencies do not slow initial navigation.
 - Landing images are bundled files (not Lovable CDN pointers) because joktaly.com is hosted on Vercel, which cannot serve /__l5e asset URLs.
+- Prepare saved-document PDF files when the share dialog opens, then invoke Web Share directly from a click; keep download and WhatsApp-message fallbacks because native file sharing depends on the device.

@@ -31,6 +31,7 @@ import { toast } from "sonner";
 import { formatMontant, formatDate, addDays, toDateInput } from "@/lib/format";
 import { calculerTotaux, buildPdfDoc, type LigneDraft } from "@/lib/devis-facture-shared";
 import { buildDocumentMessage } from "@/lib/whatsapp";
+import { prepareDocumentFile } from "@/lib/document-share";
 import { WhatsappShareDialog, type WhatsappSharePayload } from "@/components/whatsapp-share-dialog";
 const downloadPdf = async (...a: Parameters<typeof import("@/lib/pdf").downloadPdf>) => (await import("@/lib/pdf")).downloadPdf(...a);
 
@@ -210,6 +211,7 @@ function FactureEditorPage() {
       phone: client?.whatsapp || client?.telephone || "",
       country: client?.pays || entreprise.pays,
       title: `Envoyer la facture ${(existing as any)?.numero ?? ""}`.trim(),
+      prepareFile: async () => prepareDocumentFile(await buildPdfDoc({ type: "facture", id, entreprise })),
       message: buildDocumentMessage({
         type: "facture",
         numero: (existing as any)?.numero ?? "",

@@ -49,6 +49,7 @@ const downloadPdf = async (...a: Parameters<typeof import("@/lib/pdf").downloadP
 const downloadBlankPdf = async (...a: Parameters<typeof import("@/lib/pdf").downloadBlankPdf>) => (await import("@/lib/pdf")).downloadBlankPdf(...a);
 import { buildPdfDoc, toPdfEntreprise } from "@/lib/devis-facture-shared";
 import { buildDocumentMessage } from "@/lib/whatsapp";
+import { prepareDocumentFile } from "@/lib/document-share";
 import { convertDevisToFacture } from "@/lib/convert-devis";
 import { WhatsappShareDialog, type WhatsappSharePayload } from "@/components/whatsapp-share-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -164,6 +165,7 @@ function DevisListPage() {
       phone: client?.whatsapp || client?.telephone || "",
       country: client?.pays || entreprise.pays,
       title: `Envoyer le devis ${d.numero}`,
+      prepareFile: async () => prepareDocumentFile(await buildPdfDoc({ type: "devis", id: d.id, entreprise })),
       message: buildDocumentMessage({
         type: "devis",
         numero: d.numero,

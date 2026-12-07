@@ -25,6 +25,7 @@ import { buildPdfDoc } from "@/lib/devis-facture-shared";
 const downloadPdf = async (...a: Parameters<typeof import("@/lib/pdf").downloadPdf>) => (await import("@/lib/pdf")).downloadPdf(...a);
 import { getEntrepriseExtras } from "@/lib/entreprise-extras";
 import { buildDocumentMessage } from "@/lib/whatsapp";
+import { prepareDocumentFile } from "@/lib/document-share";
 import { WhatsappShareDialog, type WhatsappSharePayload } from "@/components/whatsapp-share-dialog";
 import { convertDevisToFacture } from "@/lib/convert-devis";
 import {
@@ -185,6 +186,7 @@ function DevisEditorPage() {
       phone: client?.whatsapp || client?.telephone || "",
       country: client?.pays || entreprise.pays,
       title: `Envoyer le devis ${existing?.numero ?? ""}`.trim(),
+      prepareFile: async () => prepareDocumentFile(await buildPdfDoc({ type: "devis", id, entreprise })),
       message: buildDocumentMessage({
         type: "devis",
         numero: existing?.numero ?? "",
