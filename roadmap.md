@@ -23,3 +23,7 @@
 - [x] Vérifier les erreurs et limiter les rechargements inutiles ; conserver les caches au renouvellement de session.
 - [x] Charger l’assistant au premier clic, traduire les écrans d’erreur et rendre le menu mobile défilable.
 - [x] 61 tests réussis ; douze pages connectées ouvertes à 375 px, navigation tableau de bord → devis, erreur réseau de connexion et accueil à 617 px vérifiés ; aucun changement de données ni paiement testé.
+
+## Finalisation de l’accueil — décembre 2026
+- [x] Retirer la fenêtre de sortie « Une dernière chose » ; renforcer la présentation, les avantages et l’invitation finale sans modifier les fonctions.
+- [x] Accueil contrôlé visuellement à 360, 768 et 1280 px : pas de débordement horizontal ni d’erreur JavaScript ; menu vers Tarifs, prix annuels, FAQ et téléchargement vierge vérifiés ; 61 tests réussis.

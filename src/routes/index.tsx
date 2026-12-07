@@ -10,7 +10,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { InteractiveDemo } from "@/components/interactive-demo";
-import { MobileMockup } from "@/components/mobile-mockup";
 import { DeferredChatWidget } from "@/components/deferred-chat-widget";
 import { LiveQuote } from "@/components/landing/live-quote";
 import { HowItWorks } from "@/components/landing/how-it-works";
@@ -19,11 +18,11 @@ import coiffeuseAssetUrl from "@/assets/hero-coiffeuse.webp";
 const coiffeuseImage = coiffeuseAssetUrl;
 import menuisierAssetUrl from "@/assets/hero-menuisier.webp";
 const menuisierImage = menuisierAssetUrl;
+import entrepreneurImage from "@/assets/hero-entrepreneur.webp";
 import { PRICING, monthlyPrice, chargedAmount } from "@/lib/pricing";
 import { PUBLIC_PLANS } from "@/lib/plans";
 import { LANDING_NAV, LANDING_FAQ, LANDING_SCHEMA, downloadPublicBlankQuote } from "@/lib/landing-content";
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "sonner";
 import "@/landing.css";
 import {
@@ -36,7 +35,6 @@ import {
   Wallet,
   History,
   Globe,
-  GraduationCap,
   Check,
   ArrowRight,
   ShieldCheck,
@@ -103,20 +101,6 @@ function Index() {
     finally { setBlankBusy(false); }
   }
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
-  const [showExitPopup, setShowExitPopup] = useState(false);
-  const [exitShown, setExitShown] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0 && !exitShown) {
-        setShowExitPopup(true);
-        setExitShown(true);
-      }
-    };
-    document.addEventListener("mouseout", onLeave);
-    return () => document.removeEventListener("mouseout", onLeave);
-  }, [exitShown]);
 
   return (
     <div className="public-landing min-h-screen bg-background">
@@ -159,17 +143,16 @@ function Index() {
       <main>
       {/* Hero */}
       <section ref={heroRef} className="landing-hero relative overflow-hidden">
-        <div className="container relative mx-auto grid gap-8 px-4 py-10 text-secondary-foreground sm:py-20 md:grid-cols-2 md:items-center md:gap-12 md:py-24">
-          <div className="text-center md:text-left animate-fade-in">
+        <img src={entrepreneurImage} width={960} height={960} fetchPriority="high" alt="Entrepreneuse dans un atelier de couture à Dakar, téléphone en main" className="landing-hero-photo absolute inset-0 h-full w-full object-cover" />
+        <div className="landing-hero-shade absolute inset-0" aria-hidden="true" />
+        <div className="container relative mx-auto px-4 py-12 text-secondary-foreground sm:py-16 lg:py-20">
+          <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/30 bg-secondary-foreground/10 px-3 py-1.5 text-xs font-medium backdrop-blur sm:text-sm">
               <Check className="h-3.5 w-3.5 text-accent" />
               <span>Fait à Dakar, pour les entrepreneurs d'Afrique francophone</span>
             </div>
-            <h1 className="mt-5 text-display font-extrabold">
-              Vous faites le travail.
-              <br />
-              <span className="text-accent">Nous faisons la paperasse.</span>
-            </h1>
+            <h1 className="mt-6 font-display text-5xl font-extrabold sm:text-6xl lg:text-7xl">JOKTALY</h1>
+            <p className="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Votre savoir-faire mérite<br /><span className="text-accent">des documents à sa hauteur.</span></p>
             <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-secondary-foreground sm:mt-5 sm:text-lg md:mx-0">
               Devis, factures et relances depuis votre téléphone — en français et en FCFA.
             </p>
@@ -180,7 +163,7 @@ function Index() {
                 asChild
               >
                 <Link to="/register" search={{ plan: undefined, cycle: undefined }}>
-                  Créer mon premier devis gratuit <ArrowRight className="ml-2 h-4 w-4" />
+                  Créer mon premier devis <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
               <Button
@@ -190,7 +173,7 @@ function Index() {
                 asChild
               >
                 <a href="#demo">
-                  <PlayCircle className="mr-2 h-4 w-4" /> Voir la démo en 60s
+                  <PlayCircle className="mr-2 h-4 w-4" /> Essayer la démo
                 </a>
               </Button>
             </div>
@@ -213,10 +196,7 @@ function Index() {
               ))}
             </div>
           </div>
-          <div>
-            <LiveQuote />
-            <p className="mx-auto mt-6 max-w-md text-center text-xs leading-relaxed text-secondary-foreground/90">Exemple d’usage : une couturière à Dakar prépare son devis avant que le client ne quitte sa boutique.</p>
-          </div>
+          <p className="mt-8 max-w-lg text-xs leading-relaxed text-secondary-foreground/90">Scène illustrative · À Dakar comme à Abidjan, votre activité garde le premier rôle.</p>
         </div>
       </section>
 
@@ -225,19 +205,23 @@ function Index() {
       <UserStoriesSection />
 
       {/* Features */}
-      <section id="fonctionnalites" aria-label="Fonctionnalités" className="container mx-auto grid gap-6 px-4 py-20 md:grid-cols-4">
+      <section id="fonctionnalites" aria-label="Fonctionnalités" className="border-y bg-muted/40">
+      <div className="container mx-auto grid gap-6 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { icon: FileText, title: "Devis pro", desc: "Numérotés auto, PDF en 1 clic" },
           { icon: CreditCard, title: "Factures", desc: "Enregistrement des paiements reçus" },
           { icon: Users, title: "Clients", desc: "Historique complet, WhatsApp intégré" },
           { icon: BarChart3, title: "Statistiques", desc: "CA, impayés, conversion devis" },
         ].map(({ icon: Icon, title, desc }) => (
-          <div key={title} className="reveal lift rounded-3xl border bg-card p-6 shadow-[var(--shadow-card)]">
+          <div key={title} className="reveal flex items-start gap-4">
             <Icon className="mb-3 h-8 w-8 text-primary" />
+            <div>
             <h3 className="font-semibold">{title}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
+            </div>
           </div>
         ))}
+      </div>
       </section>
 
       {/* Voir l'app en action — démo interactive */}
@@ -260,9 +244,9 @@ function Index() {
               <InteractiveDemo />
             </div>
             <div className="flex flex-col items-center">
-              <MobileMockup />
+              <LiveQuote />
               <p className="mt-3 text-center text-xs text-muted-foreground">
-                La même app dans votre poche
+                Aperçu animé · Données d’exemple
               </p>
             </div>
           </div>
@@ -283,47 +267,42 @@ function Index() {
       <section className="bg-muted/30 py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center">
-            <h2 className="text-title font-bold">Pourquoi choisir JOKTALY ?</h2>
+            <h2 className="text-title font-bold">Moins de paperasse.<br />Plus de place pour votre métier.</h2>
             <p className="mt-4 text-muted-foreground">
-              L'outil de facturation pensé pour vous faire gagner du temps et de l'argent.
+              Vos documents, vos clients et vos paiements, enfin au même endroit.
             </p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 icon: Zap,
-                title: "Création rapide de devis professionnels",
+                title: "Présentez un devis qui inspire confiance",
                 desc: "Préparez un devis avec numérotation automatique et téléchargement PDF.",
               },
               {
                 icon: FileText,
-                title: "Conversion de devis en facture",
+                title: "Ne ressaisissez pas le même travail",
                 desc: "Transformez un devis accepté en facture en un clic. Les lignes et montants sont repris.",
               },
               {
                 icon: Send,
-                title: "Partage par WhatsApp et préparation d’e-mail",
+                title: "Retrouvez vos clients là où ils échangent",
                 desc: "WhatsApp prépare un message. Pour les factures, ouvrez aussi votre messagerie ; joignez le PDF vous-même.",
               },
               {
                 icon: Wallet,
-                title: "Suivi des paiements",
+                title: "Sachez ce qui reste à encaisser",
                 desc: "Enregistrez les paiements reçus et préparez une relance WhatsApp des impayés.",
               },
               {
                 icon: History,
-                title: "Historique client",
+                title: "Gardez le fil avec chaque client",
                 desc: "Retrouvez l'intégralité des transactions, devis et factures par client.",
               },
               {
                 icon: Globe,
-                title: "Adapté aux entrepreneurs africains",
+                title: "Travaillez en français et en FCFA",
                 desc: "Devis en FCFA, TVA configurable et utilisation depuis votre téléphone.",
-              },
-              {
-                icon: GraduationCap,
-                title: "Simple à utiliser sans compétence comptable",
-                desc: "Interface intuitive. Aucune formation nécessaire pour démarrer.",
               },
             ].map(({ icon: Icon, title, desc }) => (
               <div
@@ -407,7 +386,7 @@ function Index() {
               return (
               <div
                 key={plan.nom}
-                className={`relative flex flex-col rounded-lg border bg-card p-6 shadow-[var(--shadow-card)] transition-all hover:-translate-y-1 hover:shadow-lg ${highlight ? "border-2 border-primary" : ""}`}
+                className={`reveal relative flex flex-col rounded-lg border bg-card p-6 shadow-[var(--shadow-card)] motion-safe:transition-all motion-safe:hover:-translate-y-1 hover:shadow-lg ${highlight ? "border-2 border-primary bg-primary/5 shadow-[var(--shadow-layered)]" : ""}`}
               >
                 {highlight && (
                   <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-primary px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary-foreground shadow-md">
@@ -488,23 +467,6 @@ function Index() {
         <Button variant="link" asChild><Link to="/cgu">CGU</Link></Button>
         <Button variant="link" asChild><Link to="/cgv">CGV et résiliation</Link></Button>
       </nav>
-      {/* CTA */}
-      <section className="container mx-auto px-4 py-12 sm:py-20">
-        <div className="mx-auto max-w-2xl rounded-lg border bg-card p-6 text-center shadow-[var(--shadow-card)] sm:p-10">
-          <h2 className="text-2xl font-bold md:text-3xl">Prêt à simplifier votre facturation ?</h2>
-          <p className="mt-4 text-muted-foreground">
-            Créez vos devis et suivez vos factures dans votre espace JOKTALY.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button size="lg" className="w-full sm:w-auto" asChild>
-              <Link to="/register" search={{ plan: undefined, cycle: undefined }}>
-                Essayer gratuitement <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
       <section id="faq" className="bg-muted/30 py-20">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-3xl text-center"><h2 className="text-title font-bold">Questions fréquentes</h2><p className="mt-4 text-muted-foreground">Tout ce que vous devez savoir pour bien démarrer avec JOKTALY.</p></div>
@@ -518,6 +480,22 @@ function Index() {
                 </AccordionItem>)}
               </Accordion>
             </div>)}
+          </div>
+        </div>
+      </section>
+      <section className="border-t bg-secondary py-16 text-secondary-foreground sm:py-20" aria-labelledby="start-title">
+        <div className="container mx-auto grid gap-8 px-4 md:grid-cols-[1fr_auto] md:items-center">
+          <div className="max-w-2xl">
+            <p className="mb-4 text-sm font-semibold text-accent">Votre prochain client attend votre devis.</p>
+            <h2 id="start-title" className="text-title font-bold">Donnez à votre travail<br />la présentation qu’il mérite.</h2>
+            <p className="mt-4 leading-relaxed">Commencez avec la formule Gratuit. Choisissez la suite à votre rythme.</p>
+          </div>
+          <div className="flex flex-col items-center gap-3">
+            <Button size="lg" className="min-h-12 w-full bg-accent text-accent-foreground hover:bg-accent/90 md:w-auto" asChild>
+              <Link to="/register" search={{ plan: undefined, cycle: undefined }}>Créer mon premier devis <ArrowRight className="size-4" /></Link>
+            </Button>
+            <p className="text-sm">Sans carte bancaire · En français · En FCFA</p>
+            <Button variant="link" className="min-h-11 text-secondary-foreground" asChild><a href="#demo">Découvrir d’abord la démo</a></Button>
           </div>
         </div>
       </section>
@@ -566,14 +544,6 @@ function Index() {
       <DeferredChatWidget elevated={pastHero} />
 
       {pastHero && <div className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"><Button className="min-h-11 w-full" asChild><Link to="/register" search={{ plan: undefined, cycle: undefined }}>Essayer gratuitement <ArrowRight className="size-4" /></Link></Button></div>}
-      <Dialog open={showExitPopup} onOpenChange={setShowExitPopup}>
-        <DialogContent className="public-landing [&>button]:min-h-11 [&>button]:min-w-11">
-          <DialogTitle>Une dernière chose !</DialogTitle>
-          <DialogDescription>Inscrivez-vous gratuitement pour créer vos devis dans les limites de la formule Gratuit.</DialogDescription>
-          <Button className="min-h-11" asChild><Link to="/register" search={{ plan: undefined, cycle: undefined }}>Créer mon compte gratuit</Link></Button>
-          <Button variant="ghost" className="min-h-11" onClick={() => setShowExitPopup(false)}>Non merci</Button>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
@@ -611,7 +581,7 @@ function UserStoriesSection() {
           id="user-stories-title"
           className="mt-3 text-2xl font-bold sm:text-3xl md:text-4xl"
         >
-          Pensé pour ceux qui font tourner leur business au quotidien
+          Derrière chaque devis,<br />il y a votre savoir-faire.
         </h2>
         <p className="mt-3 text-muted-foreground">
           Des exemples d’usage pour les activités de tous les jours.

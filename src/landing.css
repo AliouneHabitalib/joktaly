@@ -2,11 +2,18 @@
 .public-landing {
   letter-spacing: 0;
 }
-.public-landing .landing-hero {
-  background:
-    radial-gradient(60% 50% at 85% 20%, color-mix(in oklab, var(--primary) 45%, transparent), transparent 70%),
-    radial-gradient(40% 40% at 10% 90%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%),
-    var(--secondary);
+.public-landing .landing-hero { background: var(--secondary); }
+.public-landing .landing-hero-photo { object-position: 70% 35%; }
+.public-landing .landing-hero-shade { background: var(--landing-photo-shade); }
+.public-landing h1, .public-landing h2, .public-landing h3 { letter-spacing: 0; }
+.public-landing .text-title { font-size: 2.5rem; }
+@media (min-width: 1280px) {
+  .public-landing .landing-hero-photo { object-position: center 37%; }
+}
+@media (max-width: 767px) {
+  .public-landing .landing-hero-shade { background: var(--landing-photo-shade-mobile); }
+  .public-landing .landing-hero-photo { object-position: 65% 30%; }
+  .public-landing .text-title { font-size: 1.875rem; }
 }
 .public-landing section[id] {
   scroll-margin-top: 6rem;

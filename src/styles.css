@@ -125,6 +125,8 @@
   --shadow-elegant: 0 10px 30px -10px oklch(0.56 0.22 262 / 0.25);
   --shadow-layered: 0 1px 1px oklch(0.21 0.06 265 / 0.04), 0 4px 8px -2px oklch(0.21 0.06 265 / 0.06), 0 16px 32px -8px oklch(0.21 0.06 265 / 0.10);
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --landing-photo-shade: linear-gradient(90deg, oklch(0.16 0.035 265 / 0.97) 0%, oklch(0.16 0.035 265 / 0.89) 37%, oklch(0.16 0.035 265 / 0.35) 70%, oklch(0.16 0.035 265 / 0.08) 100%);
+  --landing-photo-shade-mobile: linear-gradient(0deg, oklch(0.16 0.035 265 / 0.97) 0%, oklch(0.16 0.035 265 / 0.85) 55%, oklch(0.16 0.035 265 / 0.6) 100%);
 }
 
 .dark {

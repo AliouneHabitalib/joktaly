@@ -25,11 +25,10 @@ export function LiveQuote() {
 
   return (
     <div className="relative mx-auto w-full max-w-md">
-      <div aria-hidden className="absolute -inset-6 rounded-[2.5rem] bg-primary/30 blur-3xl" />
       <div
         role="img"
         aria-label={`Exemple de devis ${DEMO_DEVIS.numero} pour ${DEMO_DEVIS.client}, total ${fmtFcfa(DEMO_DEVIS.total)}`}
-        className="relative rounded-3xl border border-secondary-foreground/15 bg-card p-5 text-card-foreground shadow-[var(--shadow-layered)] sm:p-6"
+        className="relative rounded-lg border bg-card p-5 text-card-foreground shadow-[var(--shadow-layered)] sm:p-6"
       >
         <div className="flex items-center justify-between gap-3 border-b pb-4">
           <div className="flex min-w-0 items-center gap-2.5">
@@ -48,7 +47,7 @@ export function LiveQuote() {
 
         <ul className="mt-4 min-h-[8.5rem] space-y-2">
           {shown.map((l) => (
-            <li key={l.designation} className="animate-line-in grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-xl bg-muted/60 px-3 py-2 text-sm">
+            <li key={l.designation} className="animate-line-in grid grid-cols-[minmax(0,1fr)_auto] gap-3 rounded-md bg-muted/60 px-3 py-2 text-sm">
               <span className="truncate">{l.designation}</span>
               <span className="font-mono tabular-nums">{new Intl.NumberFormat("fr-FR").format(l.total)}</span>
             </li>
@@ -58,7 +57,7 @@ export function LiveQuote() {
           )}
         </ul>
 
-        <div className="mt-4 flex items-center justify-between rounded-2xl bg-secondary px-4 py-3 text-secondary-foreground">
+        <div className="mt-4 flex items-center justify-between gap-2 rounded-md bg-secondary px-4 py-3 text-secondary-foreground">
           <span className="text-xs font-semibold uppercase tracking-wide">Total TTC</span>
           <span className="font-mono text-lg font-bold tabular-nums">{fmtFcfa(done ? DEMO_DEVIS.total : running)}</span>
         </div>
