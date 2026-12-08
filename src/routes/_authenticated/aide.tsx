@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { LEGAL } from "@/components/legal-page";
 import {
   Accordion, AccordionContent, AccordionItem, AccordionTrigger,
 } from "@/components/ui/accordion";
@@ -107,7 +108,7 @@ const FAQ = [
   },
   {
     q: "Mes données sont-elles sauvegardées ?",
-    a: "Oui, vos devis, factures, clients et produits sont stockés de manière sécurisée sur nos serveurs et accessibles depuis n'importe quel appareil avec votre compte. Vos données ne sont visibles que par vous.",
+    a: "Vos devis, factures, clients et produits sont enregistrés en ligne et accessibles avec votre compte. Chaque entreprise ne voit que ses propres données. Aucune fréquence de sauvegarde ni restauration à la demande n'est garantie ; écrivez à support@joktaly.com pour toute demande d'export ou de suppression.",
   },
   {
     q: "Comment changer de plan ?",
@@ -115,7 +116,6 @@ const FAQ = [
   },
 ];
 
-const WHATSAPP = "https://wa.me/221771234567?text=" + encodeURIComponent("Bonjour, j'ai besoin d'aide avec JOKTALY.");
 
 function AidePage() {
   const [q, setQ] = useState("");
@@ -205,15 +205,11 @@ function AidePage() {
             <CardTitle className="flex items-center gap-2 text-base">
               <MessageCircle className="h-5 w-5 text-primary" /> Support WhatsApp
             </CardTitle>
-            <CardDescription>
-              Ouvrir une conversation dans WhatsApp.
-            </CardDescription>
+            <CardDescription>Écrivez-nous au {LEGAL.whatsapp}.</CardDescription>
           </CardHeader>
           <CardContent>
             <Button asChild className="w-full">
-              <a href={WHATSAPP} target="_blank" rel="noopener noreferrer">
-                Discuter sur WhatsApp
-              </a>
+              <a href={LEGAL.whatsappUrl} target="_blank" rel="noopener noreferrer">Discuter sur WhatsApp</a>
             </Button>
           </CardContent>
         </Card>

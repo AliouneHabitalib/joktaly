@@ -9,6 +9,8 @@ export const LEGAL = {
   siege: "Dakar, Sénégal",
   contact: "contact@joktaly.com",
   support: "support@joktaly.com",
+  whatsapp: "+221 77 229 23 92",
+  whatsappUrl: "https://wa.me/221772292392?text=" + encodeURIComponent("Bonjour, j'ai besoin d'aide avec JOKTALY."),
 };
 
 export const LEGAL_LINKS = [

@@ -1,4 +1,4 @@
-import { LEGAL_LINKS } from "@/components/legal-page";
+import { LEGAL, LEGAL_LINKS } from "@/components/legal-page";
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
@@ -20,7 +20,8 @@ import menuisierAssetUrl from "@/assets/hero-menuisier.webp";
 const menuisierImage = menuisierAssetUrl;
 import entrepreneurImage from "@/assets/hero-entrepreneur.webp";
 import { PRICING, monthlyPrice, chargedAmount } from "@/lib/pricing";
-import { PUBLIC_PLANS } from "@/lib/plans";
+import { PUBLIC_PLANS, PLANS } from "@/lib/plans";
+import { PLAN_COMPARISON } from "@/lib/plan-comparison";
 import { LANDING_NAV, LANDING_FAQ, LANDING_SCHEMA, downloadPublicBlankQuote } from "@/lib/landing-content";
 import { Sheet, SheetTrigger, SheetContent, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 import { toast } from "sonner";
@@ -206,11 +207,12 @@ function Index() {
 
       {/* Features */}
       <section id="fonctionnalites" aria-label="Fonctionnalités" className="border-y bg-muted/40">
-      <div className="container mx-auto grid gap-6 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="container mx-auto grid gap-6 px-4 py-10 sm:grid-cols-2 lg:grid-cols-5">
         {[
           { icon: FileText, title: "Devis pro", desc: "Numérotés auto, PDF en 1 clic" },
           { icon: CreditCard, title: "Factures", desc: "Enregistrement des paiements reçus" },
-          { icon: Users, title: "Clients", desc: "Historique complet, WhatsApp intégré" },
+          { icon: Users, title: "Clients", desc: "Historique, message et PDF à partager" },
+          { icon: Wallet, title: "Dépenses et stocks", desc: "Fournisseurs, sorties de caisse, stock" },
           { icon: BarChart3, title: "Statistiques", desc: "CA, impayés, conversion devis" },
         ].map(({ icon: Icon, title, desc }) => (
           <div key={title} className="reveal flex items-start gap-4">
@@ -426,6 +428,16 @@ function Index() {
               </div>
             );})}
           </div>
+          <div className="mx-auto mt-10 max-w-6xl overflow-x-auto rounded-lg border bg-card">
+            <table className="w-full min-w-[640px] text-sm">
+              <caption className="sr-only">Comparatif détaillé des formules</caption>
+              <thead className="bg-muted/60"><tr><th scope="col" className="p-3 text-left">Comparatif</th>{PUBLIC_PLANS.map((id) => <th key={id} scope="col" className="p-3 text-left">{PLANS[id].nom}</th>)}</tr></thead>
+              <tbody className="divide-y">
+                {PLAN_COMPARISON.map(([label, value]) => <tr key={label}><th scope="row" className="p-3 text-left font-medium">{label}</th>{PUBLIC_PLANS.map((id) => <td key={id} className="p-3 text-muted-foreground">{value(PLANS[id])}</td>)}</tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p className="mx-auto mt-3 max-w-4xl text-center text-xs text-muted-foreground">« Bientôt » signale une fonction annoncée mais pas encore disponible. Aucune limite de stockage n’est définie par formule.</p>
           <p className="mx-auto mt-8 max-w-4xl text-center text-sm leading-relaxed text-muted-foreground">Sans engagement — pour arrêter ou modifier votre formule, écrivez à <a href="mailto:support@joktaly.com" className="underline">support@joktaly.com</a> (voir <Link to="/cgv" className="underline">CGV et résiliation</Link>).</p>
         </div>
       </section>
@@ -442,10 +454,10 @@ function Index() {
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {[
               { icon: Lock, title: "Connexion HTTPS", desc: "Vos échanges sont chiffrés (HTTPS)." },
-              { icon: Server, title: "Données enregistrées en ligne", desc: "Retrouvez vos documents avec votre compte et une connexion Internet." },
+              { icon: Server, title: "Données enregistrées en ligne", desc: "Chaque entreprise ne voit que ses données. Aucune fréquence de sauvegarde ni restauration à la demande n’est garantie." },
               { icon: ShieldCheck, title: "Informations de l’entreprise", desc: "NINEA, RC/RCCM, mentions légales et TVA à renseigner selon votre situation." },
               { icon: CreditCard, title: "Abonnement via Wave", desc: "Paiement par lien Wave, puis validation manuelle de la formule." },
-              { icon: HeadphonesIcon, title: "Support par e-mail", desc: "Support par e-mail : support@joktaly.com" },
+              { icon: HeadphonesIcon, title: "Compte et données", desc: "Mot de passe oublié : lien de réinitialisation par e-mail. Export de rapports en CSV et documents en PDF ; suppression ou export complet sur demande à support@joktaly.com." },
             ].map(({ icon: Icon, title, desc }) => (
               <div
                 key={title}
@@ -525,6 +537,9 @@ function Index() {
                 className="text-muted-foreground hover:text-primary hover:underline"
               >
                 support@joktaly.com
+              </a>
+              <a href={LEGAL.whatsappUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-medium text-primary hover:underline">
+                Support WhatsApp : {LEGAL.whatsapp}
               </a>
             </div>
           </div>
