@@ -36,6 +36,8 @@ import { Route as AuthenticatedRapportsRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedStatistiquesRouteImport } from './routes/_authenticated/statistiques'
 import { Route as AuthenticatedStocksRouteImport } from './routes/_authenticated/stocks'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as AuthenticatedAdminAbonnementsRouteImport } from './routes/_authenticated/admin.abonnements'
 import { Route as AuthenticatedAdminJournalRouteImport } from './routes/_authenticated/admin.journal'
 import { Route as AuthenticatedClientsIndexRouteImport } from './routes/_authenticated/clients.index'
@@ -184,6 +186,16 @@ const AuthCallbackRoute = AuthCallbackRouteImport.update({
   path: '/auth/callback',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminAbonnementsRoute =
   AuthenticatedAdminAbonnementsRouteImport.update({
     id: '/admin/abonnements',
@@ -273,6 +285,8 @@ export interface FileRoutesByFullPath {
   '/statistiques': typeof AuthenticatedStatistiquesRoute
   '/stocks': typeof AuthenticatedStocksRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/guides/': typeof GuidesIndexRoute
   '/admin/abonnements': typeof AuthenticatedAdminAbonnementsRoute
   '/admin/journal': typeof AuthenticatedAdminJournalRoute
   '/clients/$id': typeof AuthenticatedClientsIdRoute
@@ -309,6 +323,8 @@ export interface FileRoutesByTo {
   '/statistiques': typeof AuthenticatedStatistiquesRoute
   '/stocks': typeof AuthenticatedStocksRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/guides': typeof GuidesIndexRoute
   '/admin/abonnements': typeof AuthenticatedAdminAbonnementsRoute
   '/admin/journal': typeof AuthenticatedAdminJournalRoute
   '/clients/$id': typeof AuthenticatedClientsIdRoute
@@ -350,6 +366,8 @@ export interface FileRoutesById {
   '/_authenticated/statistiques': typeof AuthenticatedStatistiquesRoute
   '/_authenticated/stocks': typeof AuthenticatedStocksRoute
   '/auth/callback': typeof AuthCallbackRoute
+  '/guides/$slug': typeof GuidesSlugRoute
+  '/guides/': typeof GuidesIndexRoute
   '/_authenticated/admin/abonnements': typeof AuthenticatedAdminAbonnementsRoute
   '/_authenticated/admin/journal': typeof AuthenticatedAdminJournalRoute
   '/_authenticated/clients/$id': typeof AuthenticatedClientsIdRoute
@@ -391,6 +409,8 @@ export interface FileRouteTypes {
     | '/statistiques'
     | '/stocks'
     | '/auth/callback'
+    | '/guides/$slug'
+    | '/guides/'
     | '/admin/abonnements'
     | '/admin/journal'
     | '/clients/$id'
@@ -427,6 +447,8 @@ export interface FileRouteTypes {
     | '/statistiques'
     | '/stocks'
     | '/auth/callback'
+    | '/guides/$slug'
+    | '/guides'
     | '/admin/abonnements'
     | '/admin/journal'
     | '/clients/$id'
@@ -467,6 +489,8 @@ export interface FileRouteTypes {
     | '/_authenticated/statistiques'
     | '/_authenticated/stocks'
     | '/auth/callback'
+    | '/guides/$slug'
+    | '/guides/'
     | '/_authenticated/admin/abonnements'
     | '/_authenticated/admin/journal'
     | '/_authenticated/clients/$id'
@@ -497,6 +521,8 @@ export interface RootRouteChildren {
   ReinitialiserMotDePasseRoute: typeof ReinitialiserMotDePasseRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   PrintDevisIdRoute: typeof PrintDevisIdRoute
   ApiPublicHooksQuotaResetCheckRoute: typeof ApiPublicHooksQuotaResetCheckRoute
 }
@@ -692,6 +718,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCallbackRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/abonnements': {
       id: '/_authenticated/admin/abonnements'
       path: '/admin/abonnements'
@@ -869,6 +909,8 @@ const rootRouteChildren: RootRouteChildren = {
   ReinitialiserMotDePasseRoute: ReinitialiserMotDePasseRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   AuthCallbackRoute: AuthCallbackRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   PrintDevisIdRoute: PrintDevisIdRoute,
   ApiPublicHooksQuotaResetCheckRoute: ApiPublicHooksQuotaResetCheckRoute,
 }

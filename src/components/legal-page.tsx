@@ -15,6 +15,7 @@ export const LEGAL = {
 
 export const LEGAL_LINKS = [
   { to: "/a-propos", label: "À propos" },
+  { to: "/guides", label: "Guides" },
   { to: "/contact", label: "Contact" },
   { to: "/mentions-legales", label: "Mentions légales" },
   { to: "/confidentialite", label: "Confidentialité" },

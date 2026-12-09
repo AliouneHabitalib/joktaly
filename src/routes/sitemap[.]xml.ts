@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
+import { GUIDES } from "@/lib/guides";
 
 const BASE_URL = "https://www.joktaly.com";
 
@@ -17,6 +18,8 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/", changefreq: "weekly", priority: "1.0" },
           { path: "/register", changefreq: "monthly", priority: "0.5" },
           { path: "/login", changefreq: "monthly", priority: "0.3" },
+          { path: "/guides", changefreq: "monthly", priority: "0.7" },
+          ...GUIDES.map((g) => ({ path: `/guides/${g.slug}`, changefreq: "monthly" as const, priority: "0.6" })),
           ...["/a-propos", "/contact", "/mentions-legales", "/confidentialite", "/cgu", "/cgv"].map((path) => ({ path, changefreq: "yearly" as const, priority: "0.3" })),
         ];
 
