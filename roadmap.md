@@ -1,5 +1,10 @@
 # Roadmap
 
+## Son de la démonstration — décembre 2026
+- [x] Créer une voix off française et une musique douce originales ; pistes proposées à l’écoute.
+- [ ] Synchroniser la voix avec les écrans, mixer et intégrer le son dans la vidéo de 46 secondes : en attente du choix musical du propriétaire.
+- [ ] Vérifier la lecture avec son, les sous-titres et le chargement à la demande après intégration.
+
 ## Corrections de l’audit transmis — décembre 2026
 - [x] Paiements : lien Wave uniquement, validation manuelle conservée selon le choix du propriétaire ; aucune intégration automatique à poursuivre.
 - [x] Clarifier le comparatif des offres et les fonctions à venir, sans changer prix ni droits.
