@@ -22,9 +22,10 @@ export function ProductMedia() {
           <div className="pb-6">
             <video controls playsInline preload="none" poster={demoPoster} width={960} height={720} aria-label="Démonstration JOKTALY : devis, partage simulé, factures, relance simulée et clients" className="mx-auto aspect-[4/3] h-auto w-full rounded-lg border bg-background">
               <source src="/joktaly-demo.mp4" type="video/mp4" />
+              <track kind="captions" src="/joktaly-demo.fr.vtt" srcLang="fr" label="Français" />
               <a href="/joktaly-demo.mp4">Télécharger la démonstration vidéo</a>
             </video>
-            <p className="mt-3 text-center text-sm text-muted-foreground">Vidéo sans son · Données fictives : consultation d’un devis, partage simulé, factures et relance simulée, puis liste des clients. Aucun message n’est envoyé.</p>
+            <p className="mt-3 text-center text-sm text-muted-foreground">Voix off en français · Musique africaine douce · Sous-titres disponibles. Données fictives : devis, partage et relance simulés, factures et clients. Aucun message n’est envoyé.</p>
           </div>
         </details>
       </div>

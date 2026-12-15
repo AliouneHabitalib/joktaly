@@ -2,8 +2,8 @@
 
 ## Son de la démonstration — décembre 2026
 - [x] Créer une voix off française et une musique douce originales ; pistes proposées à l’écoute.
-- [ ] Synchroniser la voix avec les écrans, mixer et intégrer le son dans la vidéo de 46 secondes : en attente du choix musical du propriétaire.
-- [ ] Vérifier la lecture avec son, les sous-titres et le chargement à la demande après intégration.
+- [x] Synchroniser la voix avec les écrans et intégrer la musique africaine choisie, discrète sous la narration ; durée et images originales conservées.
+- [x] Lecture avec audio décodé et son non coupé, sous-titres français à 30 s et chargement à la demande vérifiés à 360 et 1280 px ; images inchangées, durée 45,93 s, 63 tests réussis et build OK. Équilibre sonore mesuré, écoute humaine à confirmer.
 
 ## Corrections de l’audit transmis — décembre 2026
 - [x] Paiements : lien Wave uniquement, validation manuelle conservée selon le choix du propriétaire ; aucune intégration automatique à poursuivre.
