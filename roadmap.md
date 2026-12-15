@@ -3,8 +3,8 @@
 ## Finalisation et mise en ligne — 15 décembre 2026
 - [x] Contrôler les étapes vidéo et les niveaux audio ; conserver la voix et la musique choisies.
 - [x] Enrichir la présentation de l’accueil avec les étapes horodatées, une invitation à essayer et les explications sans son.
-- [ ] Vérifier l’accueil et la lecture à 360, 768 et 1280 px, puis rejouer les tests et la vérification du code.
-- [ ] Publier la version sur Lovable ; vérifier séparément la disponibilité sur le domaine Vercel joktaly.com.
+- [x] Accueil et lecture contrôlés à 360, 768 et 1280 px : pas de débordement, audio décodé, sous-titres, explications sans son et lien vers la démo ; 63 tests réussis et build OK.
+- [x] Publication Lovable demandée (déploiement programmé, succès non confirmé) ; HTML de www.joktaly.com contrôlé : nouvelle présentation et légende sonore présentes.
 
 ## Son de la démonstration — décembre 2026
 - [x] Créer une voix off française et une musique douce originales ; pistes proposées à l’écoute.
