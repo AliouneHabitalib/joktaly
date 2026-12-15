@@ -13,6 +13,7 @@ import { InteractiveDemo } from "@/components/interactive-demo";
 import { DeferredChatWidget } from "@/components/deferred-chat-widget";
 import { LiveQuote } from "@/components/landing/live-quote";
 import { HowItWorks } from "@/components/landing/how-it-works";
+import { ProductMedia } from "@/components/landing/product-media";
 import { useReveal } from "@/hooks/use-reveal";
 import coiffeuseAssetUrl from "@/assets/hero-coiffeuse.webp";
 const coiffeuseImage = coiffeuseAssetUrl;
@@ -200,6 +201,8 @@ function Index() {
           <p className="mt-8 max-w-lg text-xs leading-relaxed text-secondary-foreground/90">Scène illustrative · À Dakar comme à Abidjan, votre activité garde le premier rôle.</p>
         </div>
       </section>
+
+      <ProductMedia />
 
       <HowItWorks />
 

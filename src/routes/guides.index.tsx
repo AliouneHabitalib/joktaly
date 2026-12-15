@@ -10,7 +10,7 @@ export const Route = createFileRoute("/guides/")({
       <ul className="!list-none !pl-0 space-y-4">
         {GUIDES.map((g) => (
           <li key={g.slug} className="rounded-lg border bg-card p-4">
-            <Link to="/guides/$slug" params={{ slug: g.slug }} className="text-lg font-semibold">{g.title}</Link>
+            <Link to="/guides/$slug" params={{ slug: g.slug }} className="inline-flex min-h-11 items-center text-lg font-semibold">{g.title}</Link>
             <p className="mt-1 text-sm text-muted-foreground">{g.description}</p>
           </li>
         ))}

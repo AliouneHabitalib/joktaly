@@ -1,13 +1,15 @@
 # Roadmap
 
 ## Corrections de l’audit transmis — décembre 2026
-- [ ] Paiements automatiques : en attente d’un accès développeur Wave/Orange Money (validation manuelle conservée).
+- [x] Paiements : lien Wave uniquement, validation manuelle conservée selon le choix du propriétaire ; aucune intégration automatique à poursuivre.
 - [x] Clarifier le comparatif des offres et les fonctions à venir, sans changer prix ni droits.
 - [x] Accueil : fonctions et informations de confiance vérifiables.
-- [ ] Accueil : vraie capture du tableau de bord et vidéo de démonstration.
+- [x] Accueil : capture réelle du tableau de bord sur compte de test vide et vidéo locale de 46 secondes de la démo existante, sans son ni envoi réel.
 - [x] Simplifier le partage des PDF avec un repli téléchargement/WhatsApp.
-- [ ] SEO : guides ciblés, liens internes, sitemap et métadonnées.
-- [ ] Contrôler les parcours modifiés sur mobile et ordinateur, les tests et les mesures de performance.
+- [x] SEO : trois guides, liens accueil → guides → article et retour, HTML initial, métadonnées et sitemap contrôlés à 360, 768 et 1280 px ; données structurées Article et fil d’Ariane ajoutés.
+- [x] Médias contrôlés à 360, 768 et 1280 px : lecture vidéo réelle, chargement vidéo à la demande, capture visible, aucun débordement ni erreur JavaScript ; 63 tests réussis et build OK.
+- [x] Mesure ponctuelle de l’accueil déjà publié : LCP 1,78 s, CLS 0,00026, TTFB 108 ms, sans ralentissement ; ce n’est pas une validation terrain ni une mesure de cette nouvelle version.
+- [ ] Vérifier le partage natif sur Android/iPhone et les Core Web Vitals terrain : nécessite des appareils réels et des données de trafic après déploiement.
 - [x] Support WhatsApp +221 77 229 23 92 ajouté.
 - [ ] Témoignages autorisés : attendre les contenus du propriétaire.
 

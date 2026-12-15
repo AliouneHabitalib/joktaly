@@ -9,7 +9,15 @@ export const Route = createFileRoute("/guides/$slug")({
     return guide;
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Guide — JOKTALY" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData) return { meta: [
+      { title: "Guide introuvable — JOKTALY" },
+      { name: "description", content: "Retrouvez les guides pratiques JOKTALY sur les devis, les factures et la trésorerie en FCFA." },
+      { property: "og:title", content: "Guide introuvable — JOKTALY" },
+      { property: "og:description", content: "Consultez les guides pratiques JOKTALY." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ] };
     const url = `https://www.joktaly.com/guides/${loaderData.slug}`;
     return {
       meta: [
@@ -21,7 +29,36 @@ export const Route = createFileRoute("/guides/$slug")({
         { property: "og:type", content: "article" },
         { name: "twitter:card", content: "summary" },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [
+        { rel: "canonical", href: url },
+        { rel: "alternate", hrefLang: "fr", href: url },
+      ],
+      scripts: [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Article",
+              headline: loaderData.title,
+              description: loaderData.description,
+              inLanguage: "fr",
+              mainEntityOfPage: url,
+              author: { "@type": "Organization", name: "JOKTALY", url: "https://www.joktaly.com" },
+              publisher: { "@type": "Organization", name: "JOKTALY", url: "https://www.joktaly.com" },
+              articleBody: loaderData.sections.map((section) => [section.heading, ...section.paragraphs].join("\n")).join("\n\n"),
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                { "@type": "ListItem", position: 1, name: "JOKTALY", item: "https://www.joktaly.com/" },
+                { "@type": "ListItem", position: 2, name: "Guides pratiques", item: "https://www.joktaly.com/guides" },
+                { "@type": "ListItem", position: 3, name: loaderData.title, item: url },
+              ],
+            },
+          ],
+        }),
+      }],
     };
   },
   component: GuidePage,
@@ -38,6 +75,11 @@ function GuidePage() {
   const others = GUIDES.filter((g) => g.slug !== guide.slug);
   return (
     <LegalPage title={guide.title}>
+      <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center gap-2 text-sm">
+        <Link to="/" className="inline-flex min-h-11 items-center">Accueil</Link>
+        <span aria-hidden="true">/</span>
+        <Link to="/guides" className="inline-flex min-h-11 items-center">Guides pratiques</Link>
+      </nav>
       <p className="text-muted-foreground">{guide.description}</p>
       {guide.sections.map((s) => (
         <section key={s.heading}>
