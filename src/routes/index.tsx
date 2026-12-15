@@ -149,14 +149,10 @@ function Index() {
         <div className="landing-hero-shade absolute inset-0" aria-hidden="true" />
         <div className="container relative mx-auto px-4 py-12 text-secondary-foreground sm:py-16 lg:py-20">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-secondary-foreground/30 bg-secondary-foreground/10 px-3 py-1.5 text-xs font-medium backdrop-blur sm:text-sm">
-              <Check className="h-3.5 w-3.5 text-accent" />
-              <span>Fait à Dakar, pour les entrepreneurs d'Afrique francophone</span>
-            </div>
             <h1 className="mt-6 font-display text-5xl font-extrabold sm:text-6xl lg:text-7xl">JOKTALY</h1>
             <p className="mt-4 font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">Votre savoir-faire mérite<br /><span className="text-accent">des documents à sa hauteur.</span></p>
             <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-secondary-foreground sm:mt-5 sm:text-lg md:mx-0">
-              Devis, factures et relances depuis votre téléphone — en français et en FCFA.
+              Devis, factures et relances depuis votre téléphone.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:justify-center md:justify-start">
               <Button
