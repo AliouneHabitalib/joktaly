@@ -1,5 +1,10 @@
 # Roadmap
 
+## Historique des documents et relances — 15 décembre 2026
+- [ ] Réunir devis, factures, dates, statuts et paiements dans un historique filtrable.
+- [ ] Enregistrer manuellement les relances avec date, canal et note, sans prétendre envoyer un message.
+- [ ] Vérifier les règles métier, la page connectée sur téléphone et ordinateur, puis les tests et le build.
+
 ## Finalisation et mise en ligne — 15 décembre 2026
 - [x] Contrôler les étapes vidéo et les niveaux audio ; conserver la voix et la musique choisies.
 - [x] Enrichir la présentation de l’accueil avec les étapes horodatées, une invitation à essayer et les explications sans son.

@@ -31,6 +31,7 @@ import { Route as AuthenticatedDepensesRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedDevisRouteImport } from './routes/_authenticated/devis'
 import { Route as AuthenticatedFacturesRouteImport } from './routes/_authenticated/factures'
 import { Route as AuthenticatedFournisseursRouteImport } from './routes/_authenticated/fournisseurs'
+import { Route as AuthenticatedHistoriqueRouteImport } from './routes/_authenticated/historique'
 import { Route as AuthenticatedProduitsRouteImport } from './routes/_authenticated/produits'
 import { Route as AuthenticatedRapportsRouteImport } from './routes/_authenticated/rapports'
 import { Route as AuthenticatedStatistiquesRouteImport } from './routes/_authenticated/statistiques'
@@ -160,6 +161,11 @@ const AuthenticatedFournisseursRoute =
     path: '/fournisseurs',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedHistoriqueRoute = AuthenticatedHistoriqueRouteImport.update({
+  id: '/historique',
+  path: '/historique',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedProduitsRoute = AuthenticatedProduitsRouteImport.update({
   id: '/produits',
   path: '/produits',
@@ -280,6 +286,7 @@ export interface FileRoutesByFullPath {
   '/devis': typeof AuthenticatedDevisRouteWithChildren
   '/factures': typeof AuthenticatedFacturesRouteWithChildren
   '/fournisseurs': typeof AuthenticatedFournisseursRoute
+  '/historique': typeof AuthenticatedHistoriqueRoute
   '/produits': typeof AuthenticatedProduitsRoute
   '/rapports': typeof AuthenticatedRapportsRoute
   '/statistiques': typeof AuthenticatedStatistiquesRoute
@@ -318,6 +325,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/depenses': typeof AuthenticatedDepensesRoute
   '/fournisseurs': typeof AuthenticatedFournisseursRoute
+  '/historique': typeof AuthenticatedHistoriqueRoute
   '/produits': typeof AuthenticatedProduitsRoute
   '/rapports': typeof AuthenticatedRapportsRoute
   '/statistiques': typeof AuthenticatedStatistiquesRoute
@@ -361,6 +369,7 @@ export interface FileRoutesById {
   '/_authenticated/devis': typeof AuthenticatedDevisRouteWithChildren
   '/_authenticated/factures': typeof AuthenticatedFacturesRouteWithChildren
   '/_authenticated/fournisseurs': typeof AuthenticatedFournisseursRoute
+  '/_authenticated/historique': typeof AuthenticatedHistoriqueRoute
   '/_authenticated/produits': typeof AuthenticatedProduitsRoute
   '/_authenticated/rapports': typeof AuthenticatedRapportsRoute
   '/_authenticated/statistiques': typeof AuthenticatedStatistiquesRoute
@@ -404,6 +413,7 @@ export interface FileRouteTypes {
     | '/devis'
     | '/factures'
     | '/fournisseurs'
+    | '/historique'
     | '/produits'
     | '/rapports'
     | '/statistiques'
@@ -442,6 +452,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/depenses'
     | '/fournisseurs'
+    | '/historique'
     | '/produits'
     | '/rapports'
     | '/statistiques'
@@ -484,6 +495,7 @@ export interface FileRouteTypes {
     | '/_authenticated/devis'
     | '/_authenticated/factures'
     | '/_authenticated/fournisseurs'
+    | '/_authenticated/historique'
     | '/_authenticated/produits'
     | '/_authenticated/rapports'
     | '/_authenticated/statistiques'
@@ -683,6 +695,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedFournisseursRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/historique': {
+      id: '/_authenticated/historique'
+      path: '/historique'
+      fullPath: '/historique'
+      preLoaderRoute: typeof AuthenticatedHistoriqueRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/produits': {
       id: '/_authenticated/produits'
       path: '/produits'
@@ -861,6 +880,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedDevisRoute: typeof AuthenticatedDevisRouteWithChildren
   AuthenticatedFacturesRoute: typeof AuthenticatedFacturesRouteWithChildren
   AuthenticatedFournisseursRoute: typeof AuthenticatedFournisseursRoute
+  AuthenticatedHistoriqueRoute: typeof AuthenticatedHistoriqueRoute
   AuthenticatedProduitsRoute: typeof AuthenticatedProduitsRoute
   AuthenticatedRapportsRoute: typeof AuthenticatedRapportsRoute
   AuthenticatedStatistiquesRoute: typeof AuthenticatedStatistiquesRoute
@@ -878,6 +898,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedDevisRoute: AuthenticatedDevisRouteWithChildren,
   AuthenticatedFacturesRoute: AuthenticatedFacturesRouteWithChildren,
   AuthenticatedFournisseursRoute: AuthenticatedFournisseursRoute,
+  AuthenticatedHistoriqueRoute: AuthenticatedHistoriqueRoute,
   AuthenticatedProduitsRoute: AuthenticatedProduitsRoute,
   AuthenticatedRapportsRoute: AuthenticatedRapportsRoute,
   AuthenticatedStatistiquesRoute: AuthenticatedStatistiquesRoute,

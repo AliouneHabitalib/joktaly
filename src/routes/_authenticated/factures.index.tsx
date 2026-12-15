@@ -42,6 +42,7 @@ import {
   MessageCircle,
   Wallet,
   FileDown,
+  History,
 } from "lucide-react";
 import { toast } from "sonner";
 import { formatMontant, formatDate } from "@/lib/format";
@@ -193,6 +194,11 @@ function FacturesListPage() {
           <p className="text-sm text-muted-foreground">{factures.length} facture(s)</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Button asChild variant="outline" className="h-11 sm:h-10">
+            <Link to="/historique">
+              <History className="mr-1 h-4 w-4" /> Historique
+            </Link>
+          </Button>
           <Button
             variant="outline"
             className="h-11 sm:h-10"

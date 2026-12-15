@@ -387,6 +387,62 @@ export type Database = {
           },
         ]
       }
+      document_relances: {
+        Row: {
+          canal: string
+          created_at: string
+          date_relance: string
+          devis_id: string | null
+          entreprise_id: string
+          facture_id: string | null
+          id: string
+          note: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          canal?: string
+          created_at?: string
+          date_relance?: string
+          devis_id?: string | null
+          entreprise_id: string
+          facture_id?: string | null
+          id?: string
+          note?: string | null
+        }
+        Update: {
+          canal?: string
+          created_at?: string
+          date_relance?: string
+          devis_id?: string | null
+          entreprise_id?: string
+          facture_id?: string | null
+          id?: string
+          note?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "document_relances_devis_id_fkey"
+            columns: ["devis_id"]
+            isOneToOne: false
+            referencedRelation: "devis"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "document_relances_entreprise_id_fkey"
+            columns: ["entreprise_id"]
+            isOneToOne: false
+            referencedRelation: "entreprises"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "document_relances_facture_id_fkey"
+            columns: ["facture_id"]
+            isOneToOne: false
+            referencedRelation: "factures"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       entreprises: {
         Row: {
           adresse: string | null

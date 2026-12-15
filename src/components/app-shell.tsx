@@ -1,5 +1,5 @@
 import { Link, useRouterState, useNavigate, Outlet } from "@tanstack/react-router";
-import { LayoutDashboard, FileText, Receipt, Users, Package, BarChart3, Settings, HelpCircle, LogOut, Menu, X, ScrollText, Wallet, Boxes, Truck, FileBarChart, Plus } from "lucide-react";
+import { LayoutDashboard, FileText, Receipt, Users, Package, BarChart3, Settings, HelpCircle, LogOut, Menu, X, ScrollText, Wallet, Boxes, Truck, FileBarChart, Plus, History } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,7 @@ const NAV = [
   { to: "/dashboard", label: "Tableau de bord", icon: LayoutDashboard },
   { to: "/devis", label: "Devis", icon: FileText },
   { to: "/factures", label: "Factures", icon: Receipt },
+  { to: "/historique", label: "Historique & relances", icon: History },
   { to: "/clients", label: "Clients", icon: Users },
   { to: "/produits", label: "Produits", icon: Package },
   { to: "/depenses", label: "Dépenses", icon: Wallet },
