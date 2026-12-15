@@ -1,5 +1,11 @@
 # Roadmap
 
+## Finalisation et mise en ligne — 15 décembre 2026
+- [x] Contrôler les étapes vidéo et les niveaux audio ; conserver la voix et la musique choisies.
+- [x] Enrichir la présentation de l’accueil avec les étapes horodatées, une invitation à essayer et les explications sans son.
+- [ ] Vérifier l’accueil et la lecture à 360, 768 et 1280 px, puis rejouer les tests et la vérification du code.
+- [ ] Publier la version sur Lovable ; vérifier séparément la disponibilité sur le domaine Vercel joktaly.com.
+
 ## Son de la démonstration — décembre 2026
 - [x] Créer une voix off française et une musique douce originales ; pistes proposées à l’écoute.
 - [x] Synchroniser la voix avec les écrans et intégrer la musique africaine choisie, discrète sous la narration ; durée et images originales conservées.
