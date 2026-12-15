@@ -170,7 +170,7 @@ function Index() {
                 className="w-full bg-secondary-foreground/10 text-secondary-foreground border-secondary-foreground/40 hover:bg-secondary-foreground/20 hover:text-secondary-foreground sm:w-auto"
                 asChild
               >
-                <a href="#demo">
+                <a href="#video-demo" aria-label="Essayer la démo — voir la démonstration vidéo de 46 secondes, en français avec sous-titres">
                   <PlayCircle className="mr-2 h-4 w-4" /> Essayer la démo
                 </a>
               </Button>

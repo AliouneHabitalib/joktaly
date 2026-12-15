@@ -29,7 +29,7 @@ export function ProductMedia() {
           </div>
         </div>
 
-        <figure className="mt-8 overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-[var(--shadow-card)]">
+        <figure id="video-demo" className="mt-8 scroll-mt-24 overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-[var(--shadow-card)]">
           <figcaption className="flex min-h-16 flex-wrap items-center gap-4 px-5 py-4 sm:px-6">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground"><PlayCircle className="size-6" aria-hidden="true" /></span>
             <span className="min-w-0 flex-1">
